@@ -49,6 +49,14 @@ export function createFilm(c) {
     for (let i=0;i<coords.length;i+=2) c.lineTo(coords[i],coords[i+1]);
     c.closePath();c.fill();
   }
+  // Light catches both the drawing board and the ridge of each paper fold.
+  const pool=c.createRadialGradient(970,540,120,970,540,1060);
+  pool.addColorStop(0,'#1a3024'); pool.addColorStop(1,ink);
+  function wash(x,y,w,h,a,b) {
+    const g=c.createLinearGradient(x,y,x+w,y+h);
+    g.addColorStop(0,a); g.addColorStop(1,b);
+    return g;
+  }
   function heading(t,cap) {
     const words=cap.text.split(' '), end=cap.end===duration;
     const size=end?52:cap.text.length>36?78:100;
@@ -72,6 +80,11 @@ export function createFilm(c) {
     const w=mix(1720,1390,resize), h=mix(786,706,resize);
     const x=100, y=202+(786-h)/2, cw=w/3, ch=h/3;
     const time=broken && !repaired?hit:local;
+    c.save();
+    // Start close enough to read the creases, then reveal the other windows.
+    const pull=mode==='open'?1-step(local,.04,.78):0;
+    const lens=1+3.36*pull;
+    c.translate(960,595-56*pull); c.scale(lens,lens); c.translate(-960,-595);
     rect(x-3,y-3,w+6,h+6,'#77877a');
     c.drawImage(sky,x,y,w,h);
     for(let i=0;i<9;i++) {
@@ -83,7 +96,8 @@ export function createFilm(c) {
       const px=bx+cw*(.5+.072*Math.sin(time*2.7+i*3.4));
       const py=by+ch*(.5+.044*Math.sin(phase-.82));
       if(fail) {
-        rect(bx,by,cw,ch,'#372f21');
+        rect(bx,by,cw,ch,wash(bx,by,cw,ch,'#503e24','#241d13'));
+        shape([bx,by,bx+62,by,bx,by+62],amber);
         swallow(c,bx+cw*.5,by+ch*.5,bw,0.6,true);
         c.strokeStyle=amber;c.lineWidth=11;c.strokeRect(bx,by,cw,ch);
       } else swallow(c,px,py,bw,phase);
@@ -93,8 +107,9 @@ export function createFilm(c) {
       line([x+cw*i,y,x+cw*i,y+h],ink,7);
       line([x,y+ch*i,x+w,y+ch*i],ink,7);
     }
+    c.restore();
     const cornerX=x+w, cornerY=y+h;
-    const drag=step(local,0,.55)*(1-step(local,hit+.15,hit+.6));
+    const drag=step(local,.41,.78)*(1-step(local,hit+.15,hit+.6));
     layer(drag,()=>{
       line([cornerX-70,cornerY,cornerX,cornerY,cornerX,cornerY-70],paper,8);
       const a=cornerX+6,b=cornerY+6;
@@ -108,34 +123,38 @@ export function createFilm(c) {
       text(repaired?'8 of 9':'0 of 9',cx,615,96,color,display,'center');
       text('moving',cx,692,48,paper,body,'center');
     });
-    text('PR #24 · REENACTMENT',100,1042,26,gray);
+    layer(1-pull,()=>text('PR #24 · REENACTMENT',100,1042,26,gray));
     if(mode==='open') {
-      text('Codex caught this in review',1820,1042,34,paper,body,'right');
-      layer(step(local,hit,hit+.38),()=>text('One animation failed',795,1009,37,amber,body,'center'));
+      layer(step(local,2.22,2.55),()=>text('Codex caught this in review',1820,1042,37,paper,body,'right'));
+      layer(step(local,hit,hit+.38),()=>text('One animation failed',795,1029,44,amber,body,'center'));
     } else {
-      text('RESIZE TEST · PR #24',1820,1042,28,gray,mono,'right');
-      if(repaired) layer(step(local,hit,hit+.45),()=>text('Still image',795,1009,37,amber,body,'center'));
+      text('RESIZE TEST',1820,1042,28,gray,mono,'right');
+      if(repaired) layer(step(local,hit,hit+.45),()=>text('Still image',795,1029,44,amber,body,'center'));
     }
   }
 
   function sheet(w,h,fill) {
-    const x=-w/2,y=-h/2,r=55;
-    rect(x+12,y+18,w,h,'#060c0855');
-    shape([x,y,-x-r,y,-x,y+r,-x,-y,x,-y],fill);
-    shape([-x-r,y,-x,y+r,-x-r,y+r],'#9ab2a1');
-    rect(x,y,9,h,'#a5baaa');
+    const x=-w/2,y=-h/2,r=Math.min(66,w*.135);
+    const edge=[x,y,-x-r,y,-x,y+r,-x,-y,x,-y];
+    c.save();c.translate(10,16);shape(edge,'#060c0859');c.restore();
+    shape(edge,fill===paper?wash(x,y,w,h,'#fffef5','#dce5d9'):fill);
+    // A dog-ear, with the cast shadow confined to the sheet.
+    shape([-x-r,y,-x,y+r,-x-r-12,y+r+16],'#14291c29');
+    shape([-x-r,y,-x,y+r,-x-r,y+r],wash(-x-r,y,r,r,'#93ab99','#d6e5d8'));
+    rect(x,y,Math.min(9,w*.025),h,'#a5baaa');
   }
+
   // A change crosses the space without the builder's conversation. The five
   // copies represent independent reading contexts, not five model vendors.
   function handoff(t) {
-    const move=step(t,5.66,7.16), spread=step(t,6.6,7.94), focus=step(t,10.15,11.26);
+    const move=step(t,5.66,7.16), focus=step(t,10,11.44);
     const l=460, r=1400;
-    layer(1-focus,()=>{
+    layer(step(t,4.97,5.47)*(1-focus),()=>{
       text('Claude Opus',l,311,68,paper,display,'center');
       text('CO-AUTHOR',l,369,32,gray,mono,'center');
       text('Codex',r,311,68,green,display,'center');
-      text('INDEPENDENT REVIEW',r,369,32,green,mono,'center');
-      line([930,249,930,955],'#39493d',2);
+      text('/codex-fullreview',r,369,36,green,mono,'center');
+      line([885,249,885,955],'#39493d',2);
       layer(move,()=>text('Chat stays here',l,993,42,gray,body,'center'));
       c.save();c.translate(l,683);c.rotate(-.065);sheet(490,420,'#a7b7a7');
       for(let i=0;i<3;i++) {
@@ -147,44 +166,61 @@ export function createFilm(c) {
         for(let j=0;j<3;j++)rect(x+45+j*38,y+31,14,14,left?paper:ink);
       }
       c.restore();
-      line([784,672,1068,672],green,4);line([1040,651,1068,672,1040,693],green,4);
-      layer(spread,()=>text('5 fresh reviewers',r,993,42,green,body,'center'));
+      line([784,672,963,672],green,4);line([935,651,963,672,935,693],green,4);
+      layer(step(t,7.35,7.91),()=>text('5 fresh reviewers',r,993,42,green,body,'center'));
     });
-    for(let j=4;j>=0;j--) {
-      if(j && spread<=0) continue;
-      layer(j?spread*(1-focus):1,()=>{
-        c.translate(mix(mix(l,r,move)+(j-2)*80*spread,960,focus),mix(686-127*Math.sin(move*Math.PI)+Math.abs(j-2)*8*spread,600,focus));
-        c.rotate((.085*(j-2)*spread+.09*Math.sin(move*tau))*(1-focus));
-        const k=mix(1,1.48,focus);c.scale(k*(1+.45*focus),k);
-        sheet(462,422,j?['','#ccdace','#aac8b3','#92b59c','#70997d'][j]:paper);
-        if(!j){
-          text('cards.mjs',-175,-118,36,ink);
-          for(let i=0;i<5;i++)rect(-172+i%2*24,-55+i*40,[278,310,180,225,130][i],14,i===2?'#309755':'#324639');
-        }
+    // Independent reading copies open to different lines. The one that catches
+    // the missing scene keeps its place as we move in, without a second sheet.
+    for(const j of [0,4,1,3,2]) {
+      const center=j===2;
+      const spread=step(t,6.78+.06*Math.abs(j-2),7.98+.06*Math.abs(j-2));
+      const join=step(t,4.41,5.39);
+      const x=mix(mix(795,mix(l,r,move),join)+(j-2)*168*spread,960,focus);
+      const y=mix(mix(595,686,join)-88*Math.sin(join*Math.PI)-126*Math.sin(move*Math.PI),600,focus);
+      const sw=mix(mix(462,157,spread),1600,focus);
+      const sh=mix(mix(235,422,join)-122*spread,666,focus);
+      layer(center?step(t,4.44,4.76):spread*(1-step(t,10,10.54)),()=>{
+        c.translate(x,y);c.rotate(-.13*Math.sin(join*Math.PI)+.11*Math.sin(move*tau));
+        sheet(sw,sh,paper);
+        layer(1-step(t,4.64,5.16),()=>swallow(c,0,0,240,.6,true));
+        layer(step(t,4.91,5.31)*(1-step(t,10.34,10.84)),()=>{
+          const start=-sw/2+sw*.125;
+          layer(1-step(t,6.91,7.42),()=>text('cards.mjs',start,-118,36,ink));
+          const read=step(t,7.62+j*.097,8.65+j*.097);
+          const row=mix(-1,[1,3,2,4,0][j],read);
+          const dy=mix(40,43,spread);
+          const top=mix(-55,-93,spread);
+          const found=center?step(t,8.94,9.34):0;
+          layer(read,()=>rect(start-6,top+dy*row-11,sw*.81,34,found>.01?amber:green));
+          for(let i=0;i<5;i++)rect(start+i%2*sw*.053,top+i*dy,sw*[.6,.67,.39,.49,.28][i],mix(14,10,spread),i===2&&!read?'#309755':'#324639');
+          layer(found,()=>shape([sw/2+7,-21,sw/2-9,0,sw/2+7,21],amber));
+        });
+        if(center) layer(step(t,10.78,11.33),()=>diagnosis(t));
       });
     }
   }
 
   function diagnosis(t) {
     const reveal=step(t,11.45,12.21), second=step(t,12.15,12.98);
-    const grow=step(t,10.86,11.65);
-    c.save();c.translate(960,600);c.scale(.5+.5*grow,1);sheet(1600,666,paper);
+
     text('cards.mjs',-709,-235,38,ink);
     text('CODEX FINDING',709,-237,32,'#32533e',mono,'right');
     line([-710,-191,710,-191],'#a4b5a8',2);
     layer(reveal,()=>{
       text('ON FAILURE',-710,-46,29,'#526456');
       text('c.scene = null;',-306,-37,71,ink);
-      rect(-304,0,295,8,'#ae6a18');
+      rect(-304,0,295*out((t-11.86)/.48),8,'#ae6a18');
     });
     layer(second,()=>{
       text('NEXT STEP',-710,173,29,'#526456');
       rect(-326,91,335,112,amber);
       text('c.scene.period',-306,173,71,ink);
-      line([414,-54,510,-54,510,147,370,147],'#ad701f',5);
-      line([396,128,370,147,396,166],'#ad701f',5);
+      const trace=out((t-12.34)/.86);
+      c.setLineDash([440,440]); c.lineDashOffset=440*(1-trace);
+      line([414,-54,510,-54,510,147,370,147],'#905612',6);
+      c.setLineDash([]);
+      layer(step(t,12.82,13.18),()=>line([396,128,370,147,396,166],'#905612',6));
     });
-    c.restore();
   }
 
   function patch(t,review) {
@@ -196,56 +232,82 @@ export function createFilm(c) {
     line([-730,-184,730,-184],'#a4b5a8',2);
     text('for (const c of playing) {',-715,-64,57,ink);
     text('c.t = (c.t + dt) % c.scene.period;',-642,42+open*130,55,ink);
-    layer(insert,()=>{
-      const dx=-140*(1-insert);
-      rect(-814+dx,-15,1639,112,green);
-      text('+',-751+dx,64,60,ink);text('if (!c.scene) continue;',-642+dx,64,60,ink);
-    });
+    if(insert>0) {
+      // Thread the added line through the gap, then fold it behind both edges.
+      const end=mix(-861,861,insert);
+      c.save(); c.beginPath(); c.rect(-870,-46,870+end,177); c.clip();
+      for(const side of [-1,1]) {
+        shape([side*825,67,side*861,97,side*825,123],'#218346');
+      }
+      rect(-825,97,1650,17,wash(0,97,0,17,'#133c2752','#133c2700'));
+      rect(-861,-15,1722,112,green);
+      rect(-861,-15,1722,4,'#a6f5bb');
+      text('+',-751,64,60,ink);text('if (!c.scene) continue;',-642,64,60,ink);
+      if(insert<1) shape([end,-15,end-42,97,end,97],'#b9f1c9');
+      c.restore();
+    }
     c.restore();
     layer(pass,()=>{
       for(let i=0;i<9;i++) {
         const x=1600+(i%3-1)*132, y=335+(Math.floor(i/3)-1)*93;
         swallow(c,x,y,102,i===4 ? .6 : (t-26)*tau*1.22+i*1.03,i===4);
       }
-      text('Codex',1604,561,70,green,display,'center');
+      text('/codex-review',1604,554,38,green,mono,'center');
       text('No findings at',1604,627,39,paper,body,'center');
       text('b5f9099',1604,683,36,gray,mono,'center');
-      line([1346,489,1319,489,1319,708,1346,708],green,6);
+      line([1362,489,1347,489,1347,708,1362,708],green,6);
       layer(step(t,33.85,34.27),()=>text('You decide whether to merge',960,964,59,paper,body,'center'));
     });
   }
   function slate(t) {
-    const v=step(t,36.78,37.65);
+    const v=step(t,36.69,37.75);
     c.save(); c.translate(960,337);c.scale(.84,.84);c.translate(-180,-165);
     for(let j=0;j<4;j++){
-      c.save();c.translate((j%2?1:-1)*160*(1-v),(j<2?-1:1)*130*(1-v));
-      c.fillStyle=green;c.fill(mark[j]);c.restore();
+      const fold=step(t,36.65+j*.055,37.53+j*.055);
+      const dir=j%2?1:-1;
+      c.save(); c.translate(180+dir*220*(1-fold),165+255*(1-v));
+      c.rotate(dir*.8*(1-fold)); c.scale(.26+.74*fold,1); c.translate(-180,-165);
+      c.fillStyle=green;c.fill(mark[j]);
+      layer(1-fold,()=>{c.fillStyle=paper;c.fill(mark[j])}); c.restore();
     }
     c.restore();
     layer(step(t,37,37.63),()=>text('Harness Firmware',960,614,132,paper,display,'center'));
     layer(step(t,37.6,38.08),()=>text('harnessfirmware.com',960,867,46,green,mono,'center'));
   }
+  // A diagonal paper edge replaces each test with its evidence. Clip both
+  // surfaces rather than dissolving one block of text through another.
+  function turn(t,at,from,to,forward) {
+    const u=step(t,at-.41,at+.41);
+    if(!u) return from();
+    if(u===1) return to();
+    const x=forward?mix(-235,2155,u):mix(2155,-235,u);
+    const far=forward?-10:1930;
+    from();
+    c.save();c.beginPath();c.moveTo(far,0);c.lineTo(x+140,0);
+    c.lineTo(x-140,1080);c.lineTo(far,1080);c.closePath();c.clip();
+    rect(0,0,1920,1080,pool);to();c.restore();
+    const k=forward?1:-1;
+    shape([x+140,0,x-140,1080,x-140-38*k,1080,x+140-38*k,0],wash(x-140,1080,280,0,'#779786','#eff5dc'));
+  }
   return function frame(t) {
-    c.save();c.setTransform(1,0,0,1,0,0);rect(0,0,1920,1080,ink);
-    const cut=(a,b,fn)=>layer((a===0?1:step(t,a-.18,a+.18))*(b===duration?1:1-step(t,b-.18,b+.18)),fn);
-    cut(0,5,()=>flock(t,'open'));
-    // Lift the failed cell out of the grid into the builder's sheet.
-    if(t>=4.42 && t<5.45){
-      const u=step(t,4.42,5.33);
-      layer(step(t,4.42,4.74)*(1-step(t,5.02,5.45)),()=>{
-        c.translate(mix(795,460,u),mix(595,702,u)-92*Math.sin(u*Math.PI));
-        c.rotate(-.17*Math.sin(u*Math.PI));
-        sheet(462,mix(234,422,u),paper);
-        layer(1-u,()=>swallow(c,0,0,240,0.6,true));
+    c.save();c.setTransform(1,0,0,1,0,0);rect(0,0,1920,1080,pool);
+    const before=()=>flock(t-16,'before');
+    const fix=()=>patch(t,false);
+    const after=()=>flock(t-26,'after');
+    const proof=()=>patch(t,true);
+    if(t<5.08)layer(1-step(t,4.53,5.08),()=>flock(t,'open'));
+    if(t>=4.44 && t<15.59)handoff(t);
+    else if(t>=15.59 && t<20)turn(t,16,()=>handoff(t),before,true);
+    else if(t>=20 && t<25)turn(t,21,before,fix,false);
+    else if(t>=25 && t<31)turn(t,26,fix,after,true);
+    else if(t>=31 && t<36.5)turn(t,32,after,proof,false);
+    else if(t>=36.5){
+      const fold=step(t,36.5,37.04);
+      layer(1-fold,()=>{
+        c.translate(960,600);c.scale(1-.89*fold,1-.94*fold);c.translate(-960,-600);proof();
       });
+      layer(step(t,36.88,37.14),()=>slate(t));
     }
-    cut(5,11,()=>handoff(t));
-    cut(11,16,()=>diagnosis(t));
-    cut(16,21,()=>flock(t-16,'before'));
-    cut(21,26,()=>patch(t,false));
-    cut(26,32,()=>flock(t-26,'after'));
-    cut(32,37,()=>patch(t,true));
-    cut(37,42,()=>slate(t));
     for(const cap of captions) if(t>=cap.start && t<=cap.end)heading(t,cap);
     c.restore();
   };
