@@ -111,8 +111,12 @@ export function createFilm(c) {
     const cornerX=x+w, cornerY=y+h;
     const drag=step(local,.41,.78)*(1-step(local,hit+.15,hit+.6));
     layer(drag,()=>{
-      line([cornerX-70,cornerY,cornerX-25,cornerY],paper,8);
-      line([cornerX,cornerY-25,cornerX,cornerY-70],paper,8);
+      // The two ends meet when the drag lands, before the failure.
+      const gap=25*(1-step(local,1.33,1.66));
+      if(gap) {
+        line([cornerX-70,cornerY,cornerX-gap,cornerY],paper,8);
+        line([cornerX,cornerY-gap,cornerX,cornerY-70],paper,8);
+      } else line([cornerX-70,cornerY,cornerX,cornerY,cornerX,cornerY-70],paper,8);
       const a=cornerX+6,b=cornerY+6;
       c.save();c.translate(a,b);c.rotate(Math.PI/4);
       shape([-42,0,-16,-19,-16,-5,16,-5,16,-19,42,0,16,19,16,5,-16,5,-16,19],paper);c.restore();
@@ -232,7 +236,7 @@ export function createFilm(c) {
   function patch(t,review) {
     const open=review?1:step(t,21.28,22.05), insert=review?1:out((t-21.86)/.8);
     const pass=review?step(t,32.6,33.85):0;
-    c.save();c.translate(960-240*pass,601);c.scale(1-.29*pass,1-.29*pass);
+    c.save();c.translate(960+240*pass,601);c.scale(1-.29*pass,1-.29*pass);
     sheet(1650,654,paper);
     text('cards.mjs',-729,-222,38,ink);
     line([-730,-184,730,-184],'#a4b5a8',2);
@@ -255,11 +259,11 @@ export function createFilm(c) {
     c.restore();
     if(!review) return;
     layer(step(t,33.63,33.98),()=>{
-      swallow(c,1600,335,102,.6,true);
-      text('/codex-review',1604,554,38,green,mono,'center');
-      text('No findings at',1604,627,39,paper,body,'center');
-      text('b5f9099',1604,683,36,gray,mono,'center');
-      line([1362,489,1347,489,1347,708,1362,708],green,6);
+      layer(1-step(t,36.28,36.5),()=>swallow(c,320,335,102,.6,true));
+      text('/codex-review',316,554,38,green,mono,'center');
+      text('No findings at',316,627,39,paper,body,'center');
+      text('b5f9099',316,683,36,gray,mono,'center');
+      line([558,489,573,489,573,708,558,708],green,6);
       layer(step(t,33.85,34.27),()=>text('You decide whether to merge',960,964,59,paper,body,'center'));
     });
   }
@@ -267,14 +271,16 @@ export function createFilm(c) {
   // Keep the mark and the text lane clear while the two groups find their places.
   function release(t) {
     for(const [n,i] of [0,1,3,6,2,5,7,8].entries()) {
-      const column=n%4, left=n<4;
-      const delay=left ? .049*column : [0,.03,.27,.24][column];
+      const column=n%4, crossing=n<4;
+      const delay=crossing ? .049*column : [0,.03,.27,.24][column];
       const u=step(t,36.47+delay,37.86+delay);
       const beat=(t-26)*tau*1.22+i*1.03;
       const dx=(t-39.8)*13;
-      const x=mix(1600+(i%3-1)*132,(left?152:1240)+column*178+dx,u);
-      const y=mix(335+(Math.floor(i/3)-1)*93,(left?344:303)-column*54+8*Math.sin(beat-.82),u);
-      const arc=(left?158:46)*Math.sin(Math.PI*u);
+      const start=320-(i%3-1)*132;
+      const landing=crossing ? 1768-column*178 : 748-column*170;
+      const x=mix(start,landing+dx,u);
+      const y=mix(335+(Math.floor(i/3)-1)*93,(crossing?344:303)-column*54+8*Math.sin(beat-.82),u);
+      const arc=(crossing?158:46)*Math.sin(Math.PI*u);
       swallow(c,x,y-arc,mix(102,151,u),beat);
     }
   }
