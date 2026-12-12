@@ -68,7 +68,7 @@ export function createFilm(c) {
     words.forEach((word,i)=>{
       const u=out((t-cap.start-i*.065)/.38);
       const v=end?1:1-step(t,cap.end-.28,cap.end);
-      layer(u*v,()=>text(word,x,(end?723:139)+24*(1-u),size,type(word)==='Fraunces'?green:paper,type(word)));
+      layer(u*v,()=>text(word,x,(end?755:139)+24*(1-u),size,type(word)==='Fraunces'?green:paper,type(word)));
       x+=widths[i]+gap;
     });
   }
@@ -111,7 +111,8 @@ export function createFilm(c) {
     const cornerX=x+w, cornerY=y+h;
     const drag=step(local,.41,.78)*(1-step(local,hit+.15,hit+.6));
     layer(drag,()=>{
-      line([cornerX-70,cornerY,cornerX,cornerY,cornerX,cornerY-70],paper,8);
+      line([cornerX-70,cornerY,cornerX-25,cornerY],paper,8);
+      line([cornerX,cornerY-25,cornerX,cornerY-70],paper,8);
       const a=cornerX+6,b=cornerY+6;
       c.save();c.translate(a,b);c.rotate(Math.PI/4);
       shape([-42,0,-16,-19,-16,-5,16,-5,16,-19,42,0,16,19,16,5,-16,5,-16,19],paper);c.restore();
@@ -123,7 +124,7 @@ export function createFilm(c) {
       text(repaired?'8 of 9':'0 of 9',cx,615,96,color,display,'center');
       text('moving',cx,692,48,paper,body,'center');
     });
-    layer(1-pull,()=>text('PR #24 · REENACTMENT',100,1042,26,gray));
+    layer(1-pull,()=>text('PR #24 · REENACTMENT',100,1042,mode==='open'?32:26,gray));
     if(mode==='open') {
       layer(step(local,2.22,2.55),()=>text('Codex caught this in review',1820,1042,37,paper,body,'right'));
       layer(step(local,hit,hit+.38),()=>text('One animation failed',795,1029,44,amber,body,'center'));
@@ -193,7 +194,6 @@ export function createFilm(c) {
           const found=center?step(t,8.94,9.34):0;
           layer(read,()=>rect(start-6,top+dy*row-11,sw*.81,34,found>.01?amber:green));
           for(let i=0;i<5;i++)rect(start+i%2*sw*.053,top+i*dy,sw*[.6,.67,.39,.49,.28][i],mix(14,10,spread),i===2&&!read?'#309755':'#324639');
-          layer(found,()=>shape([sw/2+7,-21,sw/2-9,0,sw/2+7,21],amber));
         });
         if(center) {
           // The flagged row lands under the expression that was cleared.
@@ -255,10 +255,7 @@ export function createFilm(c) {
     c.restore();
     if(!review) return;
     layer(step(t,33.63,33.98),()=>{
-      for(let i=0;i<9;i++) {
-        const x=1600+(i%3-1)*132, y=335+(Math.floor(i/3)-1)*93;
-        swallow(c,x,y,102,i===4 ? .6 : (t-26)*tau*1.22+i*1.03,i===4);
-      }
+      swallow(c,1600,335,102,.6,true);
       text('/codex-review',1604,554,38,green,mono,'center');
       text('No findings at',1604,627,39,paper,body,'center');
       text('b5f9099',1604,683,36,gray,mono,'center');
@@ -266,11 +263,26 @@ export function createFilm(c) {
       layer(step(t,33.85,34.27),()=>text('You decide whether to merge',960,964,59,paper,body,'center'));
     });
   }
+  // The eight live birds leave their cells; the failed poster stays on the page.
+  // Keep the mark and the text lane clear while the two groups find their places.
+  function release(t) {
+    for(const [n,i] of [0,1,3,6,2,5,7,8].entries()) {
+      const column=n%4, left=n<4;
+      const delay=left ? .049*column : [0,.03,.27,.24][column];
+      const u=step(t,36.47+delay,37.86+delay);
+      const beat=(t-26)*tau*1.22+i*1.03;
+      const dx=(t-39.8)*13;
+      const x=mix(1600+(i%3-1)*132,(left?152:1240)+column*178+dx,u);
+      const y=mix(335+(Math.floor(i/3)-1)*93,(left?344:303)-column*54+8*Math.sin(beat-.82),u);
+      const arc=(left?158:46)*Math.sin(Math.PI*u);
+      swallow(c,x,y-arc,mix(102,151,u),beat);
+    }
+  }
   function slate(t) {
-    const v=step(t,36.69,37.75);
-    c.save(); c.translate(960,337);c.scale(.84,.84);c.translate(-180,-165);
+    const v=step(t,36.96,37.82);
+    c.save(); c.translate(960,258);c.scale(.76,.76);c.translate(-180,-165);
     for(let j=0;j<4;j++){
-      const fold=step(t,36.65+j*.055,37.53+j*.055);
+      const fold=step(t,36.92+j*.055,37.61+j*.055);
       const dir=j%2?1:-1;
       c.save(); c.translate(180+dir*220*(1-fold),165+255*(1-v));
       c.rotate(dir*.8*(1-fold)); c.scale(.26+.74*fold,1); c.translate(-180,-165);
@@ -278,8 +290,9 @@ export function createFilm(c) {
       layer(1-fold,()=>{c.fillStyle=paper;c.fill(mark[j])}); c.restore();
     }
     c.restore();
-    layer(step(t,37.45,37.95),()=>text('Harness Firmware',960,614,132,paper,display,'center'));
-    layer(step(t,37.93,38.39),()=>text('harnessfirmware.com',960,867,49,green,mono,'center'));
+    layer(step(t,37.55,37.99),()=>text('Harness Firmware',960,535,132,paper,display,'center'));
+    layer(step(t,37.68,38.12),()=>text('Skills for Claude Code and Codex',960,622,46,gray,body,'center'));
+    layer(step(t,37.93,38.39),()=>text('harnessfirmware.com',960,903,49,green,mono,'center'));
   }
   // A diagonal paper edge replaces each test with its evidence. Clip both
   // surfaces rather than dissolving one block of text through another.
@@ -319,6 +332,7 @@ export function createFilm(c) {
       });
       layer(step(t,36.88,37.14),()=>slate(t));
     }
+    layer(step(t,33.63,33.98),()=>release(t));
     for(const cap of captions) if(t>=cap.start && t<=cap.end)heading(t,cap);
     c.restore();
   };

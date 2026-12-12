@@ -38,4 +38,4 @@ Narrative lines paraphrase the sources above. The birds, folds, page copies, ani
 | Repeat the same test / AFTER / 8 of 9 moving / Still image | Evidence |
 | One fresh review checks the fix / `/codex-review` / No findings at / b5f9099 | PR #24, Codex review: single external-review pass over 2d740a9..b5f9099, no spawned agents and no findings on that revision only |
 | You decide whether to merge | `site/index.html:90,135,184` and template `.agents/skills/merge/SKILL.md:14-24` (a human decision, not a software-enforced restriction) |
-| Harness Firmware / Review with another model, retest, then review again / harnessfirmware.com | Subject, Roles, Iteration, Evidence |
+| Harness Firmware / Skills for Claude Code and Codex / Review with another model, retest, then review again / harnessfirmware.com | Subject, Roles, Iteration, Evidence |

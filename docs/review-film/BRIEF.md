@@ -23,7 +23,7 @@ The three director pitches gave us the wingbeat and repeated corner pull, the cr
 | 21–26 | Make room for the actual guard above the broken read. | One line skips just the failed animation | Paper, green |
 | 26–32 | Repeat the corner pull. Eight birds keep flying. One stays a poster. | The same check distinguishes before from after | Forest, amber, green |
 | 32–37 | Send the repaired code back to Codex. Leave the birds flying. | One reviewer rechecks the change and the person decides whether to merge | Green, paper |
-| 37–42 | Fold the paper into the Harness mark. Hold the name, promise and domain. | Where to get independent review | Ink, green, paper |
+| 37–42 | Eight birds fly out of the grid as the paper folds into the Harness mark. Hold the name, review habit and domain. | Where to get independent review | Ink, green, paper |
 
 The opening previews the failure found by Codex. The second freeze is a deliberate test, repeated after the fix. The recheck reports only the reviewed revision, never a blanket approval.
 
