@@ -51,9 +51,12 @@ async function start() {
   button.onclick = stage.onclick = toggle;
   range.oninput = () => seek(range.value);
   addEventListener('keydown', event => {
-    if (event.target.closest('details') || event.target === speed || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target.closest('details') || event.target === speed || event.metaKey) return;
+    // Some layouts produce brackets with AltGr (reported as Ctrl+Alt on Windows).
+    const bracket = event.key === '[' || event.key === ']';
+    if ((event.altKey || event.ctrlKey) && !(bracket && event.ctrlKey && event.altKey)) return;
     switch (event.key) {
-      case ' ': toggle(); break;
+      case ' ': if (!event.repeat) toggle(); break;
       case 'ArrowRight': seek(t + 1); break;
       case 'ArrowLeft': seek(t - 1); break;
       case '[': seek(chapters.filter(s => s < t - 0.15).pop() ?? 0); break;

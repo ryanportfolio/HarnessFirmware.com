@@ -73,11 +73,13 @@ export function createFilm(c) {
     });
   }
 
+  const birdWidth=(height,index)=>height*(1.03+.025*Math.sin(index*5));
+  const resizedHeight=706;
   // The same motion and the same resize for all three runs. Only the guard changes.
   function flock(local,mode) {
     const repaired=mode==='after', hit=1.72;
     const resize=step(local,.64,hit), broken=local>=hit;
-    const w=mix(1720,1390,resize), h=mix(786,706,resize);
+    const w=mix(1720,1390,resize), h=mix(786,resizedHeight,resize);
     const x=100, y=202+(786-h)/2, cw=w/3, ch=h/3;
     const time=broken && !repaired?hit:local;
     c.save();
@@ -92,7 +94,7 @@ export function createFilm(c) {
       const bx=x+cw*col, by=y+ch*row;
       c.save(); c.beginPath();c.rect(bx,by,cw,ch);c.clip();
       const phase=time*tau*1.22+i*1.03+Math.sin(i*4.7)*.5;
-      const bw=ch*(1.03+.025*Math.sin(i*5));
+      const bw=birdWidth(ch,i);
       const px=bx+cw*(.5+.072*Math.sin(time*2.7+i*3.4));
       const py=by+ch*(.5+.044*Math.sin(phase-.82));
       if(fail) {
@@ -107,7 +109,7 @@ export function createFilm(c) {
       line([x+cw*i,y,x+cw*i,y+h],ink,7);
       line([x,y+ch*i,x+w,y+ch*i],ink,7);
     }
-    c.restore();
+    // Draw the grab handle through the same opening lens as the grid.
     const cornerX=x+w, cornerY=y+h;
     const drag=step(local,.41,.78)*(1-step(local,hit+.15,hit+.6));
     layer(drag,()=>{
@@ -121,6 +123,7 @@ export function createFilm(c) {
       c.save();c.translate(a,b);c.rotate(Math.PI/4);
       shape([-42,0,-16,-19,-16,-5,16,-5,16,-19,42,0,16,19,16,5,-16,5,-16,19],paper);c.restore();
     });
+    c.restore();
     const color=repaired?green:amber;
     layer(step(local,hit+.15,hit+.6),()=>{
       const cx=1662;
@@ -187,7 +190,7 @@ export function createFilm(c) {
       layer(center?step(t,4.44,4.76):spread*(1-step(t,10,10.54)),()=>{
         c.translate(x,y);c.rotate(-.13*Math.sin(join*Math.PI)+.11*Math.sin(move*tau));
         sheet(sw,sh,paper);
-        layer(1-step(t,4.64,5.16),()=>swallow(c,0,0,240,.6,true));
+        layer(1-step(t,4.64,5.16),()=>swallow(c,0,0,birdWidth(resizedHeight/3,4),.6,true));
         layer(step(t,4.91,5.31)*(1-step(t,10.34,10.84)),()=>{
           const start=-sw/2+sw*.125;
           layer(1-step(t,6.91,7.42),()=>text('cards.mjs',start,-118,36,ink));
@@ -267,7 +270,7 @@ export function createFilm(c) {
       layer(step(t,33.85,34.27),()=>text('You decide whether to merge',960,964,59,paper,body,'center'));
     });
   }
-  // The eight live birds leave their cells; the failed poster stays on the page.
+  // Only the eight live birds leave their cells; the poster fades in place.
   // Keep the mark and the text lane clear while the two groups find their places.
   function release(t) {
     for(const [n,i] of [0,1,3,6,2,5,7,8].entries()) {
