@@ -5,13 +5,13 @@ export const duration = 42;
 export const chapters = [0, 5, 11, 16, 21, 26, 32, 37];
 export const captions = [
   [1.8, 5, 'Why did all nine freeze?', 'freeze?'],
-  [5.05, 11, 'A different model reviews the code', 'different'],
+  [5.05, 11, 'Harness Firmware asks a second model', 'second'],
   [11, 16, 'One error stopped the loop all nine shared', 'shared'],
-  [16, 21, 'Force the same failure on resize', 'failure'],
+  [16, 21, 'Reproduce the bug on resize', 'bug'],
   [21, 26, 'Skip just the failed animation', 'just'],
   [26, 32, 'Repeat the same test', 'same'],
-  [32, 37, 'One reviewer rechecked the fix', 'One'],
-  [37.55, 42, 'Independent code review for Claude Code and Codex', 'independent'],
+  [32, 37, 'One fresh review checks the fix', 'One'],
+  [37.55, 42, 'Review with another model, retest, then review again', null],
 ].map(([start,end,text,accent]) => ({start,end,text,accent}));
 const ink='#0f1210', paper='#f3f3ec', green='#53db76', amber='#efc87e', gray='#b2b5ab';
 const display='Lineal', mono='"Departure Mono"', body='"Harness Text"';
@@ -59,7 +59,7 @@ export function createFilm(c) {
   }
   function heading(t,cap) {
     const words=cap.text.split(' '), end=cap.end===duration;
-    const size=end?52:cap.text.length>36?78:100;
+    const size=end?55:cap.text.length>36?78:100;
     const type=w=>end?body:w===cap.accent?'Fraunces':display;
     const gap=size*.235;
     const widths=words.map(w=>{font(type(w),size);return c.measureText(w).width});
@@ -128,7 +128,7 @@ export function createFilm(c) {
       layer(step(local,2.22,2.55),()=>text('Codex caught this in review',1820,1042,37,paper,body,'right'));
       layer(step(local,hit,hit+.38),()=>text('One animation failed',795,1029,44,amber,body,'center'));
     } else {
-      text('RESIZE TEST',1820,1042,28,gray,mono,'right');
+      layer(step(local,1.11,1.5),()=>text('RESIZE TEST',1820,1042,28,gray,mono,'right'));
       if(repaired) layer(step(local,hit,hit+.45),()=>text('Still image',795,1029,44,amber,body,'center'));
     }
   }
@@ -149,13 +149,13 @@ export function createFilm(c) {
   function handoff(t) {
     const move=step(t,5.66,7.16), focus=step(t,10,11.44);
     const l=460, r=1400;
-    layer(step(t,4.97,5.47)*(1-focus),()=>{
+    layer(step(t,4.97,5.47)*(1-step(t,10,10.76)),()=>{
       text('Claude Opus',l,311,68,paper,display,'center');
       text('CO-AUTHOR',l,369,32,gray,mono,'center');
       text('Codex',r,311,68,green,display,'center');
       text('/codex-fullreview',r,369,36,green,mono,'center');
       line([885,249,885,955],'#39493d',2);
-      layer(move,()=>text('Chat stays here',l,993,42,gray,body,'center'));
+      layer(move,()=>text('Reviewers never see this chat',l,993,40,paper,body,'center'));
       c.save();c.translate(l,683);c.rotate(-.065);sheet(490,420,'#a7b7a7');
       for(let i=0;i<3;i++) {
         const left=i!==1, x=left?-182:-82, y=-142+106*i;
@@ -167,7 +167,7 @@ export function createFilm(c) {
       }
       c.restore();
       line([784,672,963,672],green,4);line([935,651,963,672,935,693],green,4);
-      layer(step(t,7.35,7.91),()=>text('5 fresh reviewers',r,993,42,green,body,'center'));
+      layer(step(t,7.35,7.91),()=>text('5 fresh reviewers',r,993,44,green,body,'center'));
     });
     // Independent reading copies open to different lines. The one that catches
     // the missing scene keeps its place as we move in, without a second sheet.
@@ -195,13 +195,20 @@ export function createFilm(c) {
           for(let i=0;i<5;i++)rect(start+i%2*sw*.053,top+i*dy,sw*[.6,.67,.39,.49,.28][i],mix(14,10,spread),i===2&&!read?'#309755':'#324639');
           layer(found,()=>shape([sw/2+7,-21,sw/2-9,0,sw/2+7,21],amber));
         });
-        if(center) layer(step(t,10.78,11.33),()=>diagnosis(t));
+        if(center) {
+          // The flagged row lands under the expression that was cleared.
+          const trace=step(t,10.25,11.38);
+          layer(step(t,10.25,10.53),()=>{
+            rect(mix(-65,-304,trace),mix(-18,0,trace),mix(127,295,trace),mix(34,8,trace),trace<.75?amber:'#ae6a18');
+          });
+          layer(step(t,10.94,11.32),()=>diagnosis(t));
+        }
       });
     }
   }
 
   function diagnosis(t) {
-    const reveal=step(t,11.45,12.21), second=step(t,12.15,12.98);
+    const reveal=step(t,11.15,11.85), second=step(t,12.15,12.98);
 
     text('cards.mjs',-709,-235,38,ink);
     text('CODEX FINDING',709,-237,32,'#32533e',mono,'right');
@@ -209,7 +216,6 @@ export function createFilm(c) {
     layer(reveal,()=>{
       text('ON FAILURE',-710,-46,29,'#526456');
       text('c.scene = null;',-306,-37,71,ink);
-      rect(-304,0,295*out((t-11.86)/.48),8,'#ae6a18');
     });
     layer(second,()=>{
       text('NEXT STEP',-710,173,29,'#526456');
@@ -247,7 +253,8 @@ export function createFilm(c) {
       c.restore();
     }
     c.restore();
-    layer(pass,()=>{
+    if(!review) return;
+    layer(step(t,33.63,33.98),()=>{
       for(let i=0;i<9;i++) {
         const x=1600+(i%3-1)*132, y=335+(Math.floor(i/3)-1)*93;
         swallow(c,x,y,102,i===4 ? .6 : (t-26)*tau*1.22+i*1.03,i===4);
@@ -271,8 +278,8 @@ export function createFilm(c) {
       layer(1-fold,()=>{c.fillStyle=paper;c.fill(mark[j])}); c.restore();
     }
     c.restore();
-    layer(step(t,37,37.63),()=>text('Harness Firmware',960,614,132,paper,display,'center'));
-    layer(step(t,37.6,38.08),()=>text('harnessfirmware.com',960,867,46,green,mono,'center'));
+    layer(step(t,37.45,37.95),()=>text('Harness Firmware',960,614,132,paper,display,'center'));
+    layer(step(t,37.93,38.39),()=>text('harnessfirmware.com',960,867,49,green,mono,'center'));
   }
   // A diagonal paper edge replaces each test with its evidence. Clip both
   // surfaces rather than dissolving one block of text through another.
@@ -295,7 +302,11 @@ export function createFilm(c) {
     const fix=()=>patch(t,false);
     const after=()=>flock(t-26,'after');
     const proof=()=>patch(t,true);
-    if(t<5.08)layer(1-step(t,4.53,5.08),()=>flock(t,'open'));
+    if(t<5.08) {
+      flock(t,'open');
+      // Dim the finished composite, not the dozens of translucent wing facets.
+      layer(step(t,4.53,5.08),()=>rect(0,0,1920,1080,pool));
+    }
     if(t>=4.44 && t<15.59)handoff(t);
     else if(t>=15.59 && t<20)turn(t,16,()=>handoff(t),before,true);
     else if(t>=20 && t<25)turn(t,21,before,fix,false);

@@ -50,7 +50,7 @@ async function start() {
   button.onclick = stage.onclick = toggle;
   range.oninput = () => seek(range.value);
   addEventListener('keydown', event => {
-    if (event.target === speed || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target.closest('details') || event.target === speed || event.altKey || event.ctrlKey || event.metaKey) return;
     switch (event.key) {
       case ' ': toggle(); break;
       case 'ArrowRight': seek(t + 1); break;
