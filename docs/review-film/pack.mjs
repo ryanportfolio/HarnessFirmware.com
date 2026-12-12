@@ -1,5 +1,5 @@
 // Make a standalone review copy for offline playback and sandboxed HTML previews.
-// Run from the repository root: node docs/review-film/pack.mjs .tmp/review.html
+// Run from the repository root: node docs/review-film/pack.mjs wingbeat.html
 import { build } from 'esbuild';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';

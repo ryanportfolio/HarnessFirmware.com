@@ -1,6 +1,7 @@
 import { createFilm, chapters, duration, captions } from './film.js';
 
 async function start() {
+  if (matchMedia('(max-width: 550px)').matches) document.querySelector('details').open = true;
   const stage = document.querySelector('#stage');
   const button = document.querySelector('button');
   const range = document.querySelector('input');
@@ -56,7 +57,7 @@ async function start() {
       case 'ArrowRight': seek(t + 1); break;
       case 'ArrowLeft': seek(t - 1); break;
       case '[': seek(chapters.filter(s => s < t - 0.15).pop() ?? 0); break;
-      case ']': seek(chapters.find(s => s > t + 0.01) ?? duration); break;
+      case ']': seek(chapters.find(s => s > t) ?? duration); break;
       default: return;
     }
     event.preventDefault();
