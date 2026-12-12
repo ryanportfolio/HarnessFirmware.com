@@ -30,11 +30,12 @@ Narrative lines paraphrase the sources above. The birds, folds, page copies, ani
 
 | Display or cue | Grounding |
 |---|---|
-| One animation failed / Why did all nine freeze? / RESIZE / PR #24 · REENACTMENT | Failure, Evidence |
-| Claude Opus / CO-AUTHOR / Codex / INDEPENDENT REVIEW / cards.mjs / 5 REVIEWERS / CHAT / The reviewers started without Claude's chat | Roles, Independence, PR #24 Codex review |
-| CODEX FINDING / The loop still tried to use the failed scene / ON FAILURE / NEXT STEP / c.scene = null; / c.scene.period | Failure, Repair |
-| Force the same failure on resize / BEFORE / 0 of 9 moving | Evidence |
+| Codex caught this in review / One animation failed / Why did all nine freeze? / RESIZE / PR #24 · REENACTMENT | Failure, Evidence |
+| Claude Opus / CO-AUTHOR / Codex / INDEPENDENT REVIEW / cards.mjs / 5 fresh reviewers / Chat stays here / A different model reviews the code | Roles, Independence, PR #24 Codex review |
+| CODEX FINDING / One error stopped the loop all nine shared / ON FAILURE / NEXT STEP / c.scene = null; / c.scene.period | Failure, Repair |
+| Force the same failure on resize / RESIZE TEST · PR #24 / BEFORE / 0 of 9 moving | Evidence |
 | Skip just the failed animation / if (!c.scene) continue; / cards.mjs / + | Repair; diff notation as in b5f9099 |
-| Repeat the same test / AFTER / 8 of 9 moving / STILL IMAGE | Evidence |
-| Codex reviewed the revised code / b5f9099 / /codex-review | Direct evidence for the handoff |
+| Repeat the same test / AFTER / 8 of 9 moving / Still image | Evidence |
+| One reviewer rechecked the fix / Codex / No findings at / b5f9099 | PR #24, Codex review: single external-review pass over 2d740a9..b5f9099, no spawned agents and no findings on that revision only |
+| You decide whether to merge | `site/index.html:90,135,184` and template `.agents/skills/merge/SKILL.md:14-24` (a human decision, not a software-enforced restriction) |
 | Harness Firmware / Independent code review for Claude Code and Codex / harnessfirmware.com | Subject, Roles |

@@ -22,8 +22,10 @@ The three director pitches gave us the wingbeat and repeated corner pull, the cr
 | 16–21 | Deliberately break the same animation on resize. Count the moving birds. | The failure can be reproduced | Forest, amber |
 | 21–26 | Make room for the actual guard above the broken read. | One line skips just the failed animation | Paper, green |
 | 26–32 | Repeat the corner pull. Eight birds keep flying. One stays a poster. | The same check distinguishes before from after | Forest, amber, green |
-| 32–37 | Send the repaired code back to Codex. Leave the birds flying. | A change gets a new review | Green, paper |
+| 32–37 | Send the repaired code back to Codex. Leave the birds flying. | One reviewer rechecks the change and the person decides whether to merge | Green, paper |
 | 37–42 | Fold the paper into the Harness mark. Hold the name, promise and domain. | Where to get independent review | Ink, green, paper |
+
+The opening previews the failure found by Codex. The second freeze is a deliberate test, repeated after the fix. The recheck reports only the reviewed revision, never a blanket approval.
 
 The animatic fixes timing, not finish. The owner checks the story and pacing before production. Keep the second resize and the eight continuing wingbeats through revisions.
 

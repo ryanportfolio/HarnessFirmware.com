@@ -15,7 +15,8 @@ nav{display:flex;align-items:center;padding:7px 12px;gap:14px;height:58px}button
 </head>
 <body>
 <main>
-<canvas id="stage" width="1920" height="1080" aria-label="Independent code review in Harness Firmware. A failed animation freezes all nine cards. After a fix, the other eight keep moving."></canvas>
+<canvas id="stage" width="1920" height="1080" role="img" aria-label="Wingbeat: independent review with Harness Firmware" aria-describedby="story"></canvas>
+<p id="story" hidden>Nine paper birds illustrate a real bug from Harness Firmware pull request 24. One animation failed on resize and all nine froze. Claude Opus helped write the code. Five Codex reviewers started without Claude's chat. The review caught a loop reading a scene that no longer existed. Deliberately breaking one animation reproduced the freeze. One new line told the shared loop to skip the failed animation. In the same test, eight birds kept flying while the ninth held still. One Codex reviewer rechecked the revised code. You decide whether to merge. Find the review workflow for Claude Code and Codex at harnessfirmware.com.</p>
 <nav aria-label="Playback"><button type="button" id="play" disabled>Play</button><div class="track"><input type="range" aria-label="Film position in seconds" min="0" value="0" step="0.01"></div><time></time><select aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></nav>
 </main>
 <script type="module" src="player.js"></script>

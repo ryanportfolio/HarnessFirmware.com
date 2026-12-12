@@ -4,13 +4,13 @@ import { valley } from './valley.js';
 export const duration = 42;
 export const chapters = [0, 5, 11, 16, 21, 26, 32, 37];
 export const captions = [
-  [0, 5, 'Why did all nine freeze?', 'freeze?'],
-  [5.05, 11, "The reviewers started without Claude's chat", 'without'],
-  [11, 16, 'The loop still tried to use the failed scene', 'still'],
+  [1.8, 5, 'Why did all nine freeze?', 'freeze?'],
+  [5.05, 11, 'A different model reviews the code', 'different'],
+  [11, 16, 'One error stopped the loop all nine shared', 'shared'],
   [16, 21, 'Force the same failure on resize', 'failure'],
   [21, 26, 'Skip just the failed animation', 'just'],
   [26, 32, 'Repeat the same test', 'same'],
-  [32, 37, 'Codex reviewed the revised code', 'revised'],
+  [32, 37, 'One reviewer rechecked the fix', 'One'],
   [37.55, 42, 'Independent code review for Claude Code and Codex', 'independent'],
 ].map(([start,end,text,accent]) => ({start,end,text,accent}));
 const ink='#0f1210', paper='#f3f3ec', green='#53db76', amber='#efc87e', gray='#b2b5ab';
@@ -105,12 +105,17 @@ export function createFilm(c) {
     layer(step(local,hit+.15,hit+.6),()=>{
       const cx=1662;
       text(mode==='open'?'RESIZE':repaired?'AFTER':'BEFORE',cx,420,32,color,mono,'center');
-      text(repaired?'8':'0',cx,656,242,color,display,'center');
-      text('of 9 moving',cx,727,41,paper,body,'center');
+      text(repaired?'8 of 9':'0 of 9',cx,615,96,color,display,'center');
+      text('moving',cx,692,48,paper,body,'center');
     });
     text('PR #24 · REENACTMENT',100,1042,26,gray);
-    if(mode==='open') layer(step(local,hit,hit+.4),()=>text('One animation failed',1820,1042,34,amber,body,'right'));
-    if(repaired) layer(step(local,hit,hit+.45),()=>text('STILL IMAGE',x+w/2,y+h*.5+ch*.43,22,amber,mono,'center'));
+    if(mode==='open') {
+      text('Codex caught this in review',1820,1042,34,paper,body,'right');
+      layer(step(local,hit,hit+.38),()=>text('One animation failed',795,1009,37,amber,body,'center'));
+    } else {
+      text('RESIZE TEST · PR #24',1820,1042,28,gray,mono,'right');
+      if(repaired) layer(step(local,hit,hit+.45),()=>text('Still image',795,1009,37,amber,body,'center'));
+    }
   }
 
   function sheet(w,h,fill) {
@@ -131,12 +136,19 @@ export function createFilm(c) {
       text('Codex',r,311,68,green,display,'center');
       text('INDEPENDENT REVIEW',r,369,32,green,mono,'center');
       line([930,249,930,955],'#39493d',2);
-      layer(move,()=>text('CHAT',l,993,33,gray,mono,'center'));
+      layer(move,()=>text('Chat stays here',l,993,42,gray,body,'center'));
       c.save();c.translate(l,683);c.rotate(-.065);sheet(490,420,'#a7b7a7');
-      for(let i=0;i<6;i++) rect(-179,-121+i*43,[260,337,204,293,195,315][i],13,'#687b6d');
+      for(let i=0;i<3;i++) {
+        const left=i!==1, x=left?-182:-82, y=-142+106*i;
+        const fill=left?'#496650':'#ecf4e7';
+        rect(x,y,266,74,fill);
+        const tip=left?x:x+266;
+        shape([tip,y+70,tip,y+92,tip+(left?28:-28),y+70],fill);
+        for(let j=0;j<3;j++)rect(x+45+j*38,y+31,14,14,left?paper:ink);
+      }
       c.restore();
       line([784,672,1068,672],green,4);line([1040,651,1068,672,1040,693],green,4);
-      layer(spread,()=>text('5 REVIEWERS',r,993,33,green,mono,'center'));
+      layer(spread,()=>text('5 fresh reviewers',r,993,42,green,body,'center'));
     });
     for(let j=4;j>=0;j--) {
       if(j && spread<=0) continue;
@@ -191,11 +203,15 @@ export function createFilm(c) {
     });
     c.restore();
     layer(pass,()=>{
-      swallow(c,1593,351,227,(t-32)*tau);
-      text('Codex',1604,534,80,green,display,'center');
-      text('/codex-review',1604,607,39,paper,mono,'center');
-      text('b5f9099',1604,682,32,gray,mono,'center');
+      for(let i=0;i<9;i++) {
+        const x=1600+(i%3-1)*132, y=335+(Math.floor(i/3)-1)*93;
+        swallow(c,x,y,102,i===4 ? .6 : (t-26)*tau*1.22+i*1.03,i===4);
+      }
+      text('Codex',1604,561,70,green,display,'center');
+      text('No findings at',1604,627,39,paper,body,'center');
+      text('b5f9099',1604,683,36,gray,mono,'center');
       line([1346,489,1319,489,1319,708,1346,708],green,6);
+      layer(step(t,33.85,34.27),()=>text('You decide whether to merge',960,964,59,paper,body,'center'));
     });
   }
   function slate(t) {
