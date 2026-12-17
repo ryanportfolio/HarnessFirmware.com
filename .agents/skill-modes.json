@@ -59,6 +59,8 @@
     "untangle": "native",
     "user-walk": "native",
     "long-horizon-lite": "disabled",
-    "jeeves": "native"
+    "jeeves": "native",
+    "conductor": "native",
+    "smart-compact": "native"
   }
 }
