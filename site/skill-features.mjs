@@ -284,7 +284,7 @@ if (gallery) {
     if (size === 'small') return `<svg class="ss-illustration" viewBox="0 0 480 170" ${label}>${body}</svg>`;
     return `<svg class="ss-illustration" viewBox="0 0 740 365" ${label}><g class="ss-scaled">${body}${scene.more ? scene.more() : ''}</g></svg>`;
   };
-  const markup = (skill, size) => `<div class="ss-feature-top"><span>${skill.cat}</span></div>${svgFor(skill, size)}<div class="ss-feature-copy"><h3>${skill.title}</h3><p>${skill.summary}</p>${size === 'big' && skill.extra ? `<p class="ss-ultra">${skill.extra}</p>` : ''}<a href="${skill.href}">${skill.link} <span aria-hidden="true">↗</span></a></div><div class="ss-scene-state">${skill.states[0]}</div>`;
+  const markup = (skill, size) => `<div class="ss-feature-top"><span>${skill.cat}</span></div>${svgFor(skill, size)}<div class="ss-feature-copy"><h3>${skill.title}</h3><p>${skill.summary}</p>${size === 'big' && skill.extra ? `<p class="ss-ultra">${skill.extra}</p>` : ''}<a href="${skill.href}">${skill.link} <span aria-hidden="true">↗\uFE0E</span></a></div><div class="ss-scene-state">${skill.states[0]}</div>`;
 
   const list = (v) => (v ? v.split(',').map(Number) : null);
   function bind(article, skill) {
