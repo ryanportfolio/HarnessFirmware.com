@@ -140,7 +140,7 @@ test('catalog groups match the template manifest', () => {
 // every retired skill out. These are names a site visitor might still remember.
 test('catalog names no retired skill', () => {
   const names = new Set(HARNESS_SKILL_CATALOG.map((skill) => skill.name));
-  for (const retired of ['automate-me', 'compact-review', 'long-horizon-swarm', 'merge-ready', 'unslop', 'verify-this', 'writing-skills']) {
+  for (const retired of ['advocate', 'automate-me', 'compact-review', 'long-horizon-swarm', 'merge-ready', 'unslop', 'verify-this', 'writing-skills']) {
     assert.equal(names.has(retired), false, `${retired} is retired upstream`);
   }
 });
@@ -197,6 +197,10 @@ test('skill rules match the template removal block', () => {
   );
 });
 
+// Skills besides merge, gauntlet, security-loop and the astra wrappers that need a Codex review,
+// each before the skills it needs, so they can be unticked in this order.
+const REVIEW_USERS = ['untangle', 'long-horizon-lite', 'long-horizon-workflows', 'long-horizon', 'climb-loop', 'wow-animation'];
+
 test('skill selection rejects removals that break a dependency', () => {
   assert.equal(normalizeDisabledSkills(['codex-fullreview']), null);
   assert.equal(normalizeDisabledSkills(['impartial-review']), null);
@@ -205,16 +209,19 @@ test('skill selection rejects removals that break a dependency', () => {
   assert.equal(normalizeDisabledSkills(['astra-fullreview', 'codex-fullreview']), null);
   assert.equal(normalizeDisabledSkills(['astra-review', 'codex-review']), null);
   assert.deepEqual(
-    normalizeDisabledSkills(['merge', 'astra-fullreview', 'codex-fullreview', 'gauntlet']),
-    ['codex-fullreview', 'astra-fullreview', 'merge', 'gauntlet'],
+    normalizeDisabledSkills(['merge', 'astra-fullreview', 'codex-fullreview', 'gauntlet', ...REVIEW_USERS]),
+    ['climb-loop', 'untangle', 'long-horizon', 'long-horizon-lite', 'long-horizon-workflows', 'codex-fullreview', 'astra-fullreview', 'merge', 'gauntlet', 'wow-animation'],
   );
   assert.deepEqual(
-    normalizeDisabledSkills(['merge', 'astra-review', 'codex-review', 'gauntlet', 'security-loop']),
-    ['security-loop', 'codex-review', 'astra-review', 'merge', 'gauntlet'],
+    normalizeDisabledSkills(['merge', 'astra-review', 'codex-review', 'gauntlet', 'security-loop', ...REVIEW_USERS]),
+    ['climb-loop', 'security-loop', 'untangle', 'long-horizon', 'long-horizon-lite', 'long-horizon-workflows', 'codex-review', 'astra-review', 'merge', 'gauntlet', 'wow-animation'],
   );
   assert.deepEqual(harnessRemovalProblems(['codex-fullreview']), [
     'astra-fullreview needs codex-fullreview; keep codex-fullreview or remove astra-fullreview too',
+    'long-horizon needs codex-fullreview; keep codex-fullreview or remove long-horizon too',
+    'long-horizon-workflows needs codex-fullreview; keep codex-fullreview or remove long-horizon-workflows too',
     'merge needs codex-fullreview; keep codex-fullreview or remove merge too',
+    'wow-animation needs codex-fullreview; keep codex-fullreview or remove wow-animation too',
   ]);
   assert.deepEqual(harnessRemovalProblems(['init-project']), ['init-project is required and cannot be removed']);
   const optional = HARNESS_SKILL_CATALOG.filter((skill) => !skill.required).map((skill) => skill.name);
@@ -254,14 +261,14 @@ test('picker keeps a needed skill ticked and names what needs it', () => {
   const all = new Set(HARNESS_SKILL_CATALOG.map((skill) => skill.name));
   let result = toggleHarnessSkill(all, 'codex-fullreview', false);
   assert.ok(result.enabled.has('codex-fullreview'));
-  assert.equal(result.note, 'Kept: astra-fullreview, merge, gauntlet need it');
+  assert.equal(result.note, 'Kept: untangle, long-horizon, long-horizon-lite, long-horizon-workflows, astra-fullreview, merge, gauntlet, wow-animation need it');
   result = toggleHarnessSkill(all, 'impartial-review', false);
   assert.ok(result.enabled.has('impartial-review'));
-  assert.equal(result.note, 'Kept: codex-fullreview, astra-fullreview, opus-fullreview, merge, gauntlet need it');
+  assert.equal(result.note, 'Kept: untangle, long-horizon, long-horizon-lite, long-horizon-workflows, codex-fullreview, astra-fullreview, opus-fullreview, merge, gauntlet, wow-animation need it');
   result = toggleHarnessSkill(all, 'init-project', false);
   assert.ok(result.enabled.has('init-project'));
   let enabled = all;
-  for (const name of ['gauntlet', 'merge', 'astra-fullreview']) enabled = toggleHarnessSkill(enabled, name, false).enabled;
+  for (const name of [...REVIEW_USERS, 'gauntlet', 'merge', 'astra-fullreview']) enabled = toggleHarnessSkill(enabled, name, false).enabled;
   result = toggleHarnessSkill(enabled, 'codex-fullreview', false);
   assert.equal(result.enabled.has('codex-fullreview'), false);
   assert.equal(result.note, null);
@@ -276,7 +283,7 @@ test('picker and server agree on the merge dependency', () => {
   // merge stays ticked: unticking any review it runs is refused on both sides.
   for (const need of ['codex-review', 'codex-fullreview', 'claude-review', 'opus-fullreview']) {
     let enabled = all;
-    for (const dependent of ['gauntlet', 'security-loop', 'astra-review', 'astra-fullreview']) enabled = toggleHarnessSkill(enabled, dependent, false).enabled;
+    for (const dependent of [...REVIEW_USERS, 'gauntlet', 'security-loop', 'astra-review', 'astra-fullreview']) enabled = toggleHarnessSkill(enabled, dependent, false).enabled;
     const result = toggleHarnessSkill(enabled, need, false);
     assert.ok(result.enabled.has(need), `${need} stays ticked`);
     assert.equal(result.note, 'Kept: merge needs it');
@@ -287,7 +294,7 @@ test('picker and server agree on the merge dependency', () => {
 
   // Unticking merge first lets both reviews go (their astra wrappers go too).
   let enabled = all;
-  for (const name of ['gauntlet', 'security-loop', 'merge', 'astra-review', 'astra-fullreview', 'codex-review', 'codex-fullreview']) {
+  for (const name of [...REVIEW_USERS, 'gauntlet', 'security-loop', 'merge', 'astra-review', 'astra-fullreview', 'codex-review', 'codex-fullreview']) {
     const result = toggleHarnessSkill(enabled, name, false);
     assert.equal(result.enabled.has(name), false, `${name} unticked`);
     enabled = result.enabled;
@@ -296,7 +303,7 @@ test('picker and server agree on the merge dependency', () => {
   assert.deepEqual(harnessRemovalProblems(disabled), []);
   assert.deepEqual(
     normalizeDisabledSkills(disabled),
-    ['security-loop', 'codex-review', 'astra-review', 'codex-fullreview', 'astra-fullreview', 'merge', 'gauntlet'],
+    ['climb-loop', 'security-loop', 'untangle', 'long-horizon', 'long-horizon-lite', 'long-horizon-workflows', 'codex-review', 'astra-review', 'codex-fullreview', 'astra-fullreview', 'merge', 'gauntlet', 'wow-animation'],
   );
 });
 

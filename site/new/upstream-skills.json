@@ -1,10 +1,9 @@
 {
   "repository": "ryanportfolio/Harness-Firmware",
-  "commit": "0cade8958059867271ad451f78ab13bf4025cc61",
+  "commit": "19182ed5fdb61e43c1e948f1876eb596ffd920f2",
   "claude": [
     "addskill",
     "adopt-repo",
-    "advocate",
     "apply-firmware",
     "arena",
     "astra-fullreview",
@@ -15,9 +14,11 @@
     "cache-loop",
     "caveman",
     "claude-review",
+    "climb-loop",
     "codex-fullreview",
     "codex-image-gen",
     "codex-review",
+    "conductor",
     "conversion-ux",
     "coordinate",
     "dare",
@@ -28,10 +29,13 @@
     "forge-repo-ui-skill",
     "gauntlet",
     "handoff-audit",
+    "happy-loop",
     "impartial-review",
     "init-project",
+    "jeeves",
     "lab",
     "long-horizon",
+    "long-horizon-lite",
     "long-horizon-workflows",
     "merge",
     "motion-design",
@@ -48,7 +52,10 @@
     "showpiece",
     "sync-starter",
     "ui-quality",
+    "untangle",
+    "user-walk",
     "why",
+    "wow-animation",
     "wow-loop",
     "wrapup",
     "writing",
@@ -57,7 +64,6 @@
   "codex": [
     "addskill",
     "adopt-repo",
-    "advocate",
     "apply-firmware",
     "arena",
     "astra-review",
@@ -67,7 +73,9 @@
     "cache-loop",
     "caveman",
     "claude-review",
+    "climb-loop",
     "codex-review",
+    "conductor",
     "conversion-ux",
     "dare",
     "deep-plan",
@@ -77,8 +85,10 @@
     "fable-mode",
     "forge-repo-ui-skill",
     "handoff-audit",
+    "happy-loop",
     "impartial-review",
     "init-project",
+    "jeeves",
     "lab",
     "long-horizon",
     "merge",
@@ -95,9 +105,13 @@
     "servers",
     "session-hub",
     "showpiece",
+    "smart-compact",
     "sync-starter",
     "ui-quality",
+    "untangle",
+    "user-walk",
     "why",
+    "wow-animation",
     "wow-loop",
     "wrapup",
     "writing",
@@ -117,6 +131,7 @@
         "recall",
         "refine",
         "servers",
+        "smart-compact",
         "sync-starter",
         "wrapup"
       ]
@@ -131,19 +146,23 @@
         "babysit-ci",
         "brainstorming",
         "claude-review",
+        "climb-loop",
         "codex-fullreview",
         "codex-review",
+        "conductor",
         "dare",
         "deep-plan",
         "external-review",
         "gauntlet",
         "impartial-review",
         "long-horizon",
+        "long-horizon-lite",
         "long-horizon-workflows",
         "merge",
         "opus-fullreview",
         "perf-loop",
         "security-loop",
+        "untangle",
         "writing-plans"
       ]
     },
@@ -152,7 +171,6 @@
       "label": "Specialist tools",
       "description": "Focused modes for design, writing, critique, and delivery",
       "skills": [
-        "advocate",
         "arena",
         "bro",
         "cache-loop",
@@ -165,6 +183,8 @@
         "fable-mode",
         "forge-repo-ui-skill",
         "handoff-audit",
+        "happy-loop",
+        "jeeves",
         "lab",
         "motion-design",
         "product-walkthrough",
@@ -173,7 +193,9 @@
         "session-hub",
         "showpiece",
         "ui-quality",
+        "user-walk",
         "why",
+        "wow-animation",
         "wow-loop",
         "writing"
       ]
@@ -193,8 +215,14 @@
         "codex-review",
         "external-review"
       ],
-      "caveman": [
-        "why"
+      "babysit-ci": [
+        "fable-mode",
+        "recall"
+      ],
+      "climb-loop": [
+        "astra-review",
+        "claude-review",
+        "codex-review"
       ],
       "codex-fullreview": [
         "impartial-review"
@@ -202,8 +230,15 @@
       "codex-review": [
         "external-review"
       ],
+      "conductor": [
+        "why"
+      ],
       "conversion-ux": [
         "ui-quality"
+      ],
+      "dare": [
+        "fable-mode",
+        "writing-plans"
       ],
       "deep-plan": [
         "why"
@@ -218,6 +253,25 @@
         "merge",
         "why",
         "writing"
+      ],
+      "long-horizon": [
+        "claude-review",
+        "codex-fullreview",
+        "codex-review",
+        "fable-mode",
+        "opus-fullreview"
+      ],
+      "long-horizon-lite": [
+        "astra-review",
+        "codex-review",
+        "fable-mode",
+        "long-horizon"
+      ],
+      "long-horizon-workflows": [
+        "codex-fullreview",
+        "codex-review",
+        "fable-mode",
+        "long-horizon"
       ],
       "merge": [
         "claude-review",
@@ -236,6 +290,18 @@
         "codex-review"
       ],
       "seo-loop": [
+        "writing"
+      ],
+      "untangle": [
+        "long-horizon"
+      ],
+      "wow-animation": [
+        "claude-review",
+        "codex-fullreview",
+        "codex-review",
+        "motion-design",
+        "opus-fullreview",
+        "wow-loop",
         "writing"
       ],
       "wrapup": [
