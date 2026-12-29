@@ -363,7 +363,7 @@ if (gallery) {
       }
       tick?.(lt, stage, t);
     } };
-    slot.paint(0);
+    slot.paint(reduced.matches ? SPAN : 0);
     return slot;
   }
 
@@ -382,7 +382,7 @@ if (gallery) {
     if (turning) return;
     offset = (offset + slots.length) % SKILLS.length;
     dwell = 0;
-    if (reduced.matches) { slots.forEach((_, i) => { mount(i); live[i].paint(SPAN); }); return; }
+    if (reduced.matches) { slots.forEach((_, i) => mount(i)); return; }
     turning = true;
     slots.forEach((article, i) => {
       setTimeout(() => { article.inert = true; article.setAttribute('aria-hidden', 'true'); article.classList.add('is-out'); }, i * STAGGER);
