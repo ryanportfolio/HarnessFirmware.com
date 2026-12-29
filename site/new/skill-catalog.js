@@ -101,7 +101,7 @@ const SKILLS = [
     group: 'core',
     runtime: 'codex',
     recent: true,
-    description: 'Shrink a long Codex session to a priority-ordered summary; Claude Code has its own built-in version',
+    description: 'Write a priority-ordered summary of a long Codex session to continue from; Claude Code uses a separate plugin',
   },
   {
     name: 'deep-plan',
@@ -145,7 +145,7 @@ const SKILLS = [
     label: 'Climb loop',
     group: 'discipline',
     recent: true,
-    description: 'Improve a UI until most of three blind judges rank it above the apps you name, or climb a scripted score',
+    description: 'Improve a UI until most blind judges rank it in the top tier beside the apps you name, or climb a scripted score',
   },
   {
     name: 'security-loop',
@@ -159,7 +159,7 @@ const SKILLS = [
     label: 'Untangle',
     group: 'discipline',
     recent: true,
-    description: 'Survey a whole codebase for tangled structure, and stop at a ranked list of fixes for you to pick from',
+    description: 'Find where a codebase is harder to change than it should be, and stop at a ranked list of fixes for you to pick from',
   },
   {
     name: 'long-horizon',
@@ -173,7 +173,7 @@ const SKILLS = [
     group: 'discipline',
     runtime: 'claude',
     recent: true,
-    description: 'Run small and medium jobs in Git-tracked rounds, with Codex auditing every three rounds',
+    description: 'Build small and medium jobs in steps, each by a fresh agent on its own Git branch, with a Codex audit every three steps',
   },
   {
     name: 'long-horizon-workflows',
@@ -188,7 +188,7 @@ const SKILLS = [
     label: 'Conductor',
     group: 'discipline',
     recent: true,
-    description: 'Keep a build going while you are away, with parallel workers and 15-minute recovery checks in T3 Code',
+    description: 'Keep a build going while you are away, with a check every 15 minutes that restarts stalled work; needs Python 3.10 or later and the T3 Code app',
   },
   {
     name: 'babysit-ci',
@@ -272,7 +272,7 @@ const SKILLS = [
     label: 'Happy loop',
     group: 'specialist',
     recent: true,
-    description: 'Improve art, code, writing or a plan round after round until two fresh critics in a row are happy with it',
+    description: 'Improve art, code, writing or a plan until two fresh critics in a row are happy, or two rounds in a row bring no real gain',
   },
   {
     name: 'wow-loop',
@@ -373,7 +373,7 @@ const SKILLS = [
     label: 'Jeeves',
     group: 'specialist',
     recent: true,
-    description: 'On /jeeves, put one question to seven Claude, Codex and Gemini models, then check and compare their answers',
+    description: 'Put one question to seven Claude, Codex and Gemini models, then check and compare their answers; needs all three signed in',
   },
   {
     name: 'enhance-prompt',

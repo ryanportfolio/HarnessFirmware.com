@@ -1,4 +1,4 @@
-// The featured trio on /skills. Every 7 s the three panels move on to the next three of eleven skills,
+// The featured trio on /skills. Every 7 s the three panels move on to the next three of thirteen skills,
 // wrapping around the list, so each skill passes through the large and both small panels in turn.
 // skills.html ships the first trio (Long Horizon, Arena, Independent Review) as static markup; this
 // module binds that markup in place and builds every other panel from the scene definitions below.
@@ -43,6 +43,14 @@ const SKILLS = [
     href: '/#audit-details', link: 'Explore the workflow',
     label: 'Independent review finds a gap, the worker repairs it, and the changed result is checked again.',
     states: ['01 / Inspect the work', '02 / Finding confirmed', '03 / Repair the gap', '04 / Recheck the result'] },
+  { id: 'jeeves', cat: 'Audit', title: 'Jeeves', summary: 'One question. Seven models. Checked answers.',
+    extra: 'Two Claude, three Codex and two Gemini models answer without seeing each other. Claims that decide the answer are checked against evidence, and agreement alone proves nothing.',
+    label: 'One brief goes to seven models from three vendors; the claims they agree on, split on or make alone are checked against evidence, and one report compares them with any open claim still marked.',
+    states: ['01 / Write one brief', '02 / Seven answer alone', '03 / Check their claims', '04 / Compare in one report'] },
+  { id: 'happy-loop', cat: 'Improve', title: 'Happy Loop', summary: 'Improve it until two new critics in a row are happy.',
+    extra: 'For art, code, writing or a plan. Confirmed problems get fixed, and once one critic is happy, the next judges by a tougher standard. Two rounds in a row without real gain also end it.',
+    label: 'Work improves over four rounds, each judged by a new critic: two find problems, the third is happy, and the fourth is happy too against a tougher standard, which ends the loop.',
+    states: ['01 / A critic finds problems', '02 / Fix, ask a new critic', '03 / One critic is happy', '04 / Next one is happy too'] },
   { id: 'refine', cat: 'Improve', title: 'Refine', summary: 'Evidence first. The smallest fix, or none.',
     extra: 'Only your own words count as a preference. A failure fix must pass three checks first, and zero changes is a valid result.',
     label: 'A session is read for your own words; a fix passes three checks, then goes to one home: kernel, pitfalls, a skill, or nowhere.',
@@ -95,6 +103,42 @@ const SCENES = {
   'impartial-review': {
     more: () => L(121, 14, 'THE WORK') + L(130, 150, 'FRESH REVIEWER') + L(30, 76, 'CHANGE')
       + L(306, 106, 'FINDING VERIFIED', 'data-st="1,2"') + L(406, 124, 'RECHECKED', 'data-st="3"'),
+  },
+  jeeves: {
+    small: () => {
+      const seats = [18, 31, 50, 63, 76, 95, 108], lens = [30, 22, 26, 32, 20, 28, 24], vendors = [24.5, 63, 101.5];
+      // Claims, not vendors, get the verdicts: one all three make, one two of them dispute, one only Gemini makes.
+      const claims = [28, 66, 104], from = [[0, 1, 2], [0, 1], [2]], into = [54, 63, 72];
+      const wire = (i) => `M334 ${claims[i]} C362 ${claims[i]} 366 ${into[i]} 392 ${into[i]}`;
+      return R(18, 41, 48, 44, 'ss-frame', 'data-st="0" data-half="1,2,3"') + P('M26 51 h32 M26 59 h24 M26 67 h30 M26 75 h16', 'ss-ink', 'data-st="0" data-half="1,2,3"')
+        + each(7, (i) => P(`M66 63 C112 63 118 ${seats[i]} 160 ${seats[i]}`) + R(160, seats[i] - 4.5, 14, 9) + R(160, seats[i] - 4.5, 14, 9, 'ss-gate', 'data-st="1"')
+          + P(`M182 ${seats[i]} h${lens[i]}`, 'ss-ink', seq(1, i, 7)))
+        + each(3, (i) => from[i].map((v) => P(`M220 ${vendors[v]} H262 C290 ${vendors[v]} 292 ${claims[i]} 318 ${claims[i]}`)).join('')
+          + R(318, claims[i] - 8, 16, 16, 'ss-box')
+          + (i === 2 ? P(`M326 ${claims[i] - 5} l5 9 h-10 Z`, 'ss-flag', seq(2, i, 3)) : P(`M321.5 ${claims[i]} l3 3 6 -7`, 'ss-audit-check', seq(2, i, 3)))
+          + P(wire(i)) + P(wire(i), i === 2 ? 'ss-flag' : 'ss-wire', 'data-st="3"'))
+        + R(392, 27, 62, 72, 'ss-frame', 'data-from="3"') + each(5, (i) => P(`M401 ${39 + 12 * i} h${[42, 32, 38, 26, 34][i]}`, i === 4 ? 'ss-flag' : 'ss-ink', seq(3, i, 5)))
+        + move('j', `M66 63 C112 63 118 18 160 18 H212 C218 18 218 24.5 224 24.5 H262 C290 24.5 292 28 318 28 H334 C362 28 366 54 392 54`, '0.1,0.85') + dot('j', 66, 63, 2.8);
+    },
+    more: () => L(18, 33, 'ONE BRIEF') + L(222, 20.5, 'CLAUDE') + L(222, 59, 'CODEX') + L(222, 97.5, 'GEMINI')
+      + L(326, 15, 'ALL AGREE', `${mid} data-from="2"`) + L(326, 53, 'SPLIT',`${mid} data-from="2"`) + L(326, 91, 'GEMINI ONLY', `${mid} data-from="2"`)
+      + L(160, 126, 'ANSWERED SEPARATELY', 'data-st="1"') + L(286, 126, 'TICK = SETTLED, TRIANGLE = STILL OPEN', 'data-from="2"') + L(392, 19, 'ONE REPORT', 'data-from="3"'),
+  },
+  'happy-loop': {
+    small: () => {
+      const xs = [34, 138, 242, 346], tops = [86, 66, 44, 22];
+      return P('M24 110 H456', 'ss-filament') + P('M24 44 H334', 'ss-ink dash', 'data-st="0,1,2" data-half="3"') + P('M334 44 V22 H456', 'ss-ink dash', 'data-from="2"')
+        + each(4, (i) => {
+          const x = xs[i], y = tops[i], on = `data-from="${i}"`, rows = Math.floor((110 - y - 6) / 11);
+          return `<path class="ss-planes" d="M${x} ${y} h42 V110 h-42 Z" data-st="${[0, 1, 2, 3].slice(i).join(',')}"/>`
+            + G(on, each(rows, (k) => P(`M${x + 7} ${y + 10 + 11 * k} h${[28, 20, 25, 16, 28, 22, 26, 18][k]}`, 'ss-ink')))
+            + G(on, C(x + 59, y + 12, 8, 'ss-ring') + C(x + 59, y + 12, 2.4, 'ss-mark')
+              + (i < 2 ? P(`M${x + 79} ${y + 6.5} l6 11 h-12 Z`, 'ss-flag') : P(`M${x + 72} ${y + 12} l4 4 8 -9`, 'ss-audit-check')));
+        })
+        + move('y', 'M55 86 C80 60 112 48 159 66 C184 40 216 28 263 44 C288 18 320 8 367 22') + dot('y', 55, 86, 2.8);
+    },
+    more: () => L(24, 38, 'BEST REAL EXAMPLES') + L(93, 84, 'CRITIC', mid) + L(346, 12, 'TOUGHER STANDARD', 'data-from="2"')
+      + each(4, (i) => L([55, 159, 263, 367][i], 122, `ROUND ${i + 1}`, `${mid} data-from="${i}"`)) + L(24, 136, 'A DIFFERENT CRITIC EVERY ROUND'),
   },
   refine: {
     small: () => {
@@ -338,7 +382,7 @@ if (gallery) {
     if (turning) return;
     offset = (offset + slots.length) % SKILLS.length;
     dwell = 0;
-    if (reduced.matches) { slots.forEach((_, i) => mount(i)); return; }
+    if (reduced.matches) { slots.forEach((_, i) => { mount(i); live[i].paint(SPAN); }); return; }
     turning = true;
     slots.forEach((article, i) => {
       setTimeout(() => { article.inert = true; article.setAttribute('aria-hidden', 'true'); article.classList.add('is-out'); }, i * STAGGER);
@@ -384,7 +428,8 @@ if (gallery) {
     toggle.setAttribute('aria-label', paused ? 'Play the featured skills' : 'Pause the featured skills');
     gallery.classList.toggle('is-still', reduced.matches || paused);
     if (status) status.textContent = reduced.matches ? 'Static diagrams' : paused ? 'Paused' : '';
-    if (reduced.matches) live.forEach((slot) => { slot.t = 0; slot.paint(0); });
+    // Without motion each panel rests on its last state, where the whole drawing is lit.
+    if (reduced.matches) live.forEach((slot) => { slot.t = 0; slot.paint(SPAN); });
     if (animating()) raf = requestAnimationFrame(frame);
   }
   toggle.addEventListener('click', () => { paused = !paused; sync(); });

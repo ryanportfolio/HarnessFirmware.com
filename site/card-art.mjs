@@ -11,6 +11,8 @@
 //   showpiece  a scan passes over a generic page and leaves a composed layout behind it
 //   wow-loop   the result is compared with the goal, a finding is repaired and rechecked, and a
 //              round marker advances each loop
+//   happy-loop four rounds climb towards a bar, each judged by its own critic; the first yes
+//              raises the bar and the second yes ends the loop
 //   perf-loop  frame times are measured against a baseline, one change lands, the new run comes
 //              in lower, and an independent check stamps it
 // Drawn in a 480 x 240 box (the media box is 2:1). Frames run only while a card is on screen, the
@@ -291,7 +293,39 @@ const PERF = {
   },
 };
 
-const ARTS = {'deep-plan': DEEP_PLAN, dare: DARE, arena: ARENA, lab: LAB, showpiece: SHOWPIECE, 'wow-loop': WOW, 'perf-loop': PERF};
+// happy-loop: four rounds climb towards the bar. Each has its own critic (an eye); two find a
+// fault, the third says yes and the bar rises, and the fourth says yes at the higher bar.
+const HAPPY_X = [52, 152, 252, 352];
+const HAPPY_TOP = [160, 132, 100, 62];
+const HAPPY = {
+  period: 12,
+  still: 10.4,
+  markup: () => svg(`<path d="M36 200H444" stroke="${DIM}"/>
+    <path d="M36 100H444" stroke="${DIM}" stroke-dasharray="4 5"/>
+    <path class="happy-bar" d="M36 100H444" stroke="#c2d1c5" stroke-dasharray="4 5" opacity=".7"/>
+    ${HAPPY_X.map((x, i) => `<rect class="happy-work" x="${x}" width="44" fill="#1b3a24"/>
+    <g class="happy-critic" opacity="0"><path d="M${x + 6} ${HAPPY_TOP[i] - 24}q16-15 32 0q-16 15-32 0z" fill="#10150f"/><circle cx="${x + 22}" cy="${HAPPY_TOP[i] - 24}" r="3.5" fill="${GREEN}" stroke="none"/></g>
+    <g class="happy-verdict" opacity="0">${i < 2 ? `<path d="m${x + 62} ${HAPPY_TOP[i] - 33} 8 9-8 9-8-9z" stroke="${AMBER}"/>` : `<path d="m${x + 54} ${HAPPY_TOP[i] - 24} 5 5 10-11" stroke="${BRIGHT}" stroke-width="2"/>`}</g>`).join('')}`, 'Work improves over four rounds, each judged by a new critic; once one is happy the standard gets tougher, and a second happy critic ends the loop'),
+  parts: art => ({bar: art.querySelector('.happy-bar'), work: [...art.querySelectorAll('.happy-work')], critics: [...art.querySelectorAll('.happy-critic')], verdicts: [...art.querySelectorAll('.happy-verdict')]}),
+  frame(p, t) {
+    const u = t % this.period;
+    const fade = loopFade(u, this.period);
+    HAPPY_TOP.forEach((top, i) => {
+      const local = u - .3 - i * 2.3;
+      const h = (200 - top) * smooth(local / .8);
+      set(p.work[i], 'y', (200 - h).toFixed(2));
+      set(p.work[i], 'height', h.toFixed(2));
+      opacity(p.work[i], fade);
+      opacity(p.critics[i], smooth((local - .8) / .4) * fade);
+      opacity(p.verdicts[i], smooth((local - 1.5) / .3) * fade);
+    });
+    // The first yes lands at 6.7 s; the bar rises before the last round is judged.
+    move(p.bar, 0, -38 * smooth((u - 6.8) / .7));
+    opacity(p.bar, .7 * fade);
+  },
+};
+
+const ARTS = {'deep-plan': DEEP_PLAN, dare: DARE, arena: ARENA, lab: LAB, showpiece: SHOWPIECE, 'wow-loop': WOW, 'happy-loop': HAPPY, 'perf-loop': PERF};
 
 export function mountCardArt(root) {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');

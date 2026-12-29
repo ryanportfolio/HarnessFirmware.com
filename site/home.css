@@ -35,7 +35,7 @@ code.cmd{font-family:var(--font-mono);font-weight:500;font-size:.94em;letter-spa
 #audit-details .audit-detail-grid span{font:500 16px/1.4 var(--font-mono);color:#565950}
 #audit-details .audit-detail-grid h3{margin:14px 0 16px;font-size:clamp(36px,3.4vw,56px);line-height:1.05}
 #audit-details .audit-detail-grid p{font-size:clamp(18px,1.4vw,21px);line-height:1.5}
-.command-row{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin:72px 0 0;padding:34px 0 0;border-top:1px solid #b8bbb1;list-style:none}
+.command-row{display:grid;grid-template-columns:repeat(2,1fr);gap:44px 50px;margin:72px 0 0;padding:34px 0 0;border-top:1px solid #b8bbb1;list-style:none}
 .command-row li{min-width:0}
 .command-row code.cmd{display:block;font-size:clamp(24px,2.1vw,34px);white-space:normal;overflow-wrap:anywhere}
 .command-row p{margin-top:12px;font-size:clamp(18px,1.4vw,21px);line-height:1.45;color:#3d4038}
