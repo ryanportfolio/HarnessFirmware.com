@@ -96,6 +96,14 @@ const SKILLS = [
     description: 'Check whether a session is ready to archive: uncommitted work, the open PR, scratch files, running servers',
   },
   {
+    name: 'smart-compact',
+    label: 'Smart compact',
+    group: 'core',
+    runtime: 'codex',
+    recent: true,
+    description: 'Write a priority-ordered summary of a long Codex session to continue from; Claude Code uses a separate plugin',
+  },
+  {
     name: 'deep-plan',
     label: 'Deep plan',
     group: 'discipline',
@@ -133,11 +141,25 @@ const SKILLS = [
     description: 'Measure, change one thing, and measure again for speed, loading, and resource use',
   },
   {
+    name: 'climb-loop',
+    label: 'Climb loop',
+    group: 'discipline',
+    recent: true,
+    description: 'Improve a UI until most blind judges rank it in the top tier beside the apps you name, or climb a scripted score',
+  },
+  {
     name: 'security-loop',
     label: 'Security loop',
     group: 'discipline',
     recent: true,
     description: 'Audit a whole repository in independently verified runs, fix the findings you pick, and audit again',
+  },
+  {
+    name: 'untangle',
+    label: 'Untangle',
+    group: 'discipline',
+    recent: true,
+    description: 'Find where a codebase is harder to change than it should be, and stop at a ranked list of fixes for you to pick from',
   },
   {
     name: 'long-horizon',
@@ -146,12 +168,27 @@ const SKILLS = [
     description: 'Run work too large for one context window in verified rounds',
   },
   {
+    name: 'long-horizon-lite',
+    label: 'Long horizon lite',
+    group: 'discipline',
+    runtime: 'claude',
+    recent: true,
+    description: 'Build small and medium jobs in steps, each by a fresh agent on its own Git branch, with a Codex audit every three steps',
+  },
+  {
     name: 'long-horizon-workflows',
     label: 'Long horizon workflows',
     group: 'discipline',
     runtime: 'claude',
     recent: true,
     description: 'Run the same rounds through Claude Code workflows, with judges and a run journal',
+  },
+  {
+    name: 'conductor',
+    label: 'Conductor',
+    group: 'discipline',
+    recent: true,
+    description: 'Keep a build going while you are away, with a check every 15 minutes that restarts stalled work; needs Python 3.10 or later and the T3 Code app',
   },
   {
     name: 'babysit-ci',
@@ -169,7 +206,7 @@ const SKILLS = [
     name: 'astra-review',
     label: 'Astra review',
     group: 'discipline',
-    description: 'The Codex review, run on gpt-6-astra at medium reasoning',
+    description: 'The Codex review, run on the newest Astra model at medium reasoning',
   },
   {
     name: 'codex-fullreview',
@@ -185,7 +222,7 @@ const SKILLS = [
     group: 'discipline',
     runtime: 'claude',
     recent: true,
-    description: 'The multi-agent Codex review, run on gpt-6-astra at medium reasoning',
+    description: 'The multi-agent Codex review, run on the newest Astra model at medium reasoning',
   },
   {
     name: 'opus-fullreview',
@@ -231,6 +268,13 @@ const SKILLS = [
     description: 'Evidence gates for hard work: each claim is checked at the layer it names',
   },
   {
+    name: 'happy-loop',
+    label: 'Happy loop',
+    group: 'specialist',
+    recent: true,
+    description: 'Improve art, code, writing or a plan until two fresh critics in a row are happy, or two rounds in a row bring no real gain',
+  },
+  {
     name: 'wow-loop',
     label: 'Wow loop',
     group: 'specialist',
@@ -255,6 +299,13 @@ const SKILLS = [
     group: 'specialist',
     recent: true,
     description: 'Walk sign-up, pricing and checkout flows through seven stages and make each decision easier, without dark patterns',
+  },
+  {
+    name: 'user-walk',
+    label: 'User walk',
+    group: 'specialist',
+    recent: true,
+    description: 'Send fresh agents through your web app like first-time users, and report where they waste steps',
   },
   {
     name: 'arena',
@@ -298,6 +349,13 @@ const SKILLS = [
     description: 'Story, timing and craft rules for explainers, trailers and UI motion, checked by watching it play in a browser',
   },
   {
+    name: 'wow-animation',
+    label: 'Wow animation',
+    group: 'specialist',
+    recent: true,
+    description: 'Make a shareable promo, explainer or trailer for a site, game or app from its real assets and text',
+  },
+  {
     name: 'product-walkthrough',
     label: 'Product walkthrough',
     group: 'specialist',
@@ -305,16 +363,17 @@ const SKILLS = [
     description: 'Build an onboarding tour from short chapters that replay real product screens, with a cursor or mascot acting on them',
   },
   {
-    name: 'advocate',
-    label: 'Change advocate',
-    group: 'specialist',
-    description: 'Challenge a change just made, from a fresh context, before it lands',
-  },
-  {
     name: 'why',
     label: 'Challenge recommendation',
     group: 'specialist',
-    description: 'Stress-test a recommendation with one fresh reviewer, on request or before a pick that is hard to undo',
+    description: 'Stress-test a recommendation or a change just made with one fresh reviewer, on request or before a pick that is hard to undo',
+  },
+  {
+    name: 'jeeves',
+    label: 'Jeeves',
+    group: 'specialist',
+    recent: true,
+    description: 'Put one question to seven Claude, Codex and Gemini models, then check and compare their answers; needs all three signed in',
   },
   {
     name: 'enhance-prompt',

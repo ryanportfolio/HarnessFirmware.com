@@ -19,9 +19,13 @@ const entries = [...page.matchAll(/<details class="ss-entry"([^>]*)>([\s\S]*?)<\
   source: body.match(/<a href="([^"]*)">Read [^<]* source/)?.[1],
 }));
 
-test('the skills page lists exactly the catalog skills', () => {
+// Left off the page by the owner's choice (2026-12-29). They stay in the catalog because a
+// repository made on /new contains them, so visitors must be able to deselect them there.
+const NOT_ON_PAGE = ['climb-loop', 'smart-compact'];
+
+test('the skills page lists exactly the catalog skills, minus the ones left off on purpose', () => {
   const pageNames = entries.map((entry) => entry.name);
-  const catalogNames = HARNESS_SKILL_CATALOG.map((skill) => skill.name);
+  const catalogNames = HARNESS_SKILL_CATALOG.map((skill) => skill.name).filter((name) => !NOT_ON_PAGE.includes(name));
   const duplicates = pageNames.filter((name, index) => pageNames.indexOf(name) !== index);
   const missing = catalogNames.filter((name) => !pageNames.includes(name));
   const extra = pageNames.filter((name) => !catalogNames.includes(name));

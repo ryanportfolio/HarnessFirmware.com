@@ -12,8 +12,14 @@ export const HARNESS_SKILL_DEPENDENCIES = Object.freeze({
     "codex-review",
     "external-review"
   ],
-  "caveman": [
-    "why"
+  "babysit-ci": [
+    "fable-mode",
+    "recall"
+  ],
+  "climb-loop": [
+    "astra-review",
+    "claude-review",
+    "codex-review"
   ],
   "codex-fullreview": [
     "impartial-review"
@@ -21,8 +27,15 @@ export const HARNESS_SKILL_DEPENDENCIES = Object.freeze({
   "codex-review": [
     "external-review"
   ],
+  "conductor": [
+    "why"
+  ],
   "conversion-ux": [
     "ui-quality"
+  ],
+  "dare": [
+    "fable-mode",
+    "writing-plans"
   ],
   "deep-plan": [
     "why"
@@ -37,6 +50,25 @@ export const HARNESS_SKILL_DEPENDENCIES = Object.freeze({
     "merge",
     "why",
     "writing"
+  ],
+  "long-horizon": [
+    "claude-review",
+    "codex-fullreview",
+    "codex-review",
+    "fable-mode",
+    "opus-fullreview"
+  ],
+  "long-horizon-lite": [
+    "astra-review",
+    "codex-review",
+    "fable-mode",
+    "long-horizon"
+  ],
+  "long-horizon-workflows": [
+    "codex-fullreview",
+    "codex-review",
+    "fable-mode",
+    "long-horizon"
   ],
   "merge": [
     "claude-review",
@@ -55,6 +87,18 @@ export const HARNESS_SKILL_DEPENDENCIES = Object.freeze({
     "codex-review"
   ],
   "seo-loop": [
+    "writing"
+  ],
+  "untangle": [
+    "long-horizon"
+  ],
+  "wow-animation": [
+    "claude-review",
+    "codex-fullreview",
+    "codex-review",
+    "motion-design",
+    "opus-fullreview",
+    "wow-loop",
     "writing"
   ],
   "wrapup": [

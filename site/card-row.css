@@ -55,9 +55,9 @@
 .card-row[data-trim] .cmd-card__media{aspect-ratio:auto;height:var(--card-media-h)}
 .card-row .cmd-card__body{position:relative;z-index:2;display:flex;flex-direction:column;gap:18px}
 /* The command stays on one line beside its index: Departure Mono runs 0.616em a character at this
-   tracking, the longest command has 10, and the index with the gap takes 72 px. */
+   tracking, the longest command has 11, and the index with the gap takes 72 px. */
 .card-row .cmd-card__head{display:flex;align-items:center;justify-content:space-between;gap:12px;container-type:inline-size}
-.card-row .cmd-card__title{min-width:0;margin:0;font:500 min(clamp(22px,2.3vw,34px),(100cqi - 72px) / 6.2)/1.15 var(--font-mono);letter-spacing:-.02em;color:#53DB76;white-space:nowrap}
+.card-row .cmd-card__title{min-width:0;margin:0;font:500 min(clamp(22px,2.3vw,34px),(100cqi - 72px) / 6.8)/1.15 var(--font-mono);letter-spacing:-.02em;color:#53DB76;white-space:nowrap}
 .card-row .cmd-card__index{flex:none;padding:6px 10px;border:1px solid rgba(247,247,247,.15);color:#53DB76;font:500 15px/1.4 var(--font-mono);text-align:center}
 .card-row .cmd-card__text{margin:0;font-size:clamp(18px,calc(18px + 4*((100vw - 402px)/1518)),22px);font-weight:var(--text-weight);line-height:1.4}
 
@@ -68,7 +68,7 @@
 .card-row[data-pin="after"] .card-row__pin{visibility:hidden}
 
 /* Three cards: three columns from 1024 px, one below 768 px; in between the third card spans the
-   row. Four cards (Planned): four columns from 1440 px, two by two down to 768 px, one below. */
+   row. Four cards (Planned, Production-ready): four columns from 1440 px, two by two down to 768 px, one below. */
 @media(max-width:1439px){
   .card-row .card-row__cards:has(>.cmd-card:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -80,5 +80,5 @@
 @media(max-width:767px){
   .card-row .card-row__cards{display:flex;flex-direction:column;gap:40px}
   .card-row .cmd-card:nth-child(3):last-child .cmd-card__media{width:auto;align-self:auto}
-  .card-row .cmd-card__title{font-size:min(28px,(100cqi - 72px) / 6.2)}
+  .card-row .cmd-card__title{font-size:min(28px,(100cqi - 72px) / 6.8)}
 }
