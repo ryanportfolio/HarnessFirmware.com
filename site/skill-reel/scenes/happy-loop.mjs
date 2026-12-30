@@ -48,7 +48,7 @@ function fold(c,color,...pts) {
 
 function bed(c) {
   benchFinal(c,930,492);
-  c.translate(0,40);
+  c.translate(0,-28);
   contactShadow(c,960,FLOOR+13,975,78,.85);
   prism(c,rect(112,748,1660,43),155,MAT.lit);
   rodH(c,128,1750,770,9,MAT.metal);
@@ -292,7 +292,7 @@ export default {
     setLod(c);
     cached(c,'happy-paper-bed',bed);
     c.save();
-    c.translate(0,40);
+    c.translate(0,-28);
     hurdle(c,t);
     frog(c,t);
     for (let i=0;i<3;i++) judge(c,t,i);

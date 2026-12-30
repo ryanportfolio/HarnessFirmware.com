@@ -100,7 +100,7 @@ function record(c, i, turn) {
   if (i === 5) decision(c);
   else {
     // Distinct file marks let the eye follow the search at card size.
-    const x = -264 + i * 107;
+    const x = -242.5 + i * 107;
     line(c, ink, 11, [x-24,-443],[x+24,-443]);
     c.save();
     c.translate(-184,-231);
@@ -171,6 +171,7 @@ export default {
   caption: 'Find a past decision and the evidence behind it',
   period: 10,
   draw(c, t) {
+    t = ((t % 10) + 10) % 10;
     setLod(c);
     c.save();
     c.lineCap = c.lineJoin = 'round';

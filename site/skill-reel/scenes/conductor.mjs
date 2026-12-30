@@ -167,6 +167,7 @@ function hammer(c,t) {
 export default {
   id: 'conductor', name: '/conductor', caption: 'Lead several workers toward one goal', period: 10,
   draw(c,t) {
+    t = ((t % 10) + 10) % 10;
     c.save();
     setLod(c);
     cached(c,'conductor-slipway',dock);
