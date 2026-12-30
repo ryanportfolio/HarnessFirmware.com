@@ -108,10 +108,10 @@ async function start() {
     const v = EXPORT ? makeView(main, W, H, 1) : makeView(main, ...fitStage());
     views = [v];
     window.__reel = reel;
-    // The reel draws nine scenes' full-size layers in turn; hold them all (about 25 layers of 8 MB
-    // at 1080p), so a second pass rebuilds nothing. The reel is not deployed; cards keep the default.
+    // The reel draws the scenes' full-size layers in turn; hold them all (8 MB each
+    // at 1080p), so a second pass rebuilds nothing. Cards keep the default.
     kit.setLayerBudget(320 * 1024 * 1024);
-    // Build the nine end-move snapshots and the truck layer before the first paint (see
+    // Build the end-move snapshots and the truck layer before the first paint (see
     // prepareSteps), so a seek into the pull back never stalls and the GPU work is done before the
     // page reports ready, not on the first played frame.
     const t0 = performance.now();
@@ -192,7 +192,7 @@ async function start() {
       }
     }
     $('transport').hidden = true;
-    $('title').textContent = 'Contact sheet, all nine at p = 0, .25, .5, .75';
+    $('title').textContent = 'Contact sheet, all scenes at p = 0, .25, .5, .75';
     render = () => { for (const v of views) drawScene(v.ctx, v.sc, v.p * v.sc.period); return ''; };
   }
 

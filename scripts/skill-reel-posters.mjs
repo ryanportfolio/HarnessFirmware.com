@@ -15,7 +15,7 @@
    Regenerate the posters whenever a scene's t = 0 frame changes (any edit to its rest pose, kit
    materials or the bench), or the swap from poster to live card will jump:
 
-     node scripts/skill-reel-posters.mjs            render and write all nine and the reel's
+     node scripts/skill-reel-posters.mjs            render and write all card posters and the reel's
      node scripts/skill-reel-posters.mjs --check    exit 1 if a poster differs from a fresh render:
                                                     any 16 x 16 px block (compared at half size)
                                                     off by more than BLOCK_MAX / 255 on average
@@ -33,7 +33,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'site', 'skill-reel', 'posters');
-const IDS = ['merge', 'deep-plan', 'long-horizon', 'smart-compact', 'why', 'wow-loop', 'perf-loop', 'arena', 'showpiece'];
+import { IDS } from '../site/skill-reel/reel.mjs';
 export const POSTER_W = 848, POSTER_H = 477; // 16:9; 848 / 1920 = 0.442 device px per stage unit
 export const REEL_W = 1920, REEL_H = 1080, REEL_T = 3.5; // the reel poster: its intro at 3.5 s
 const REEL_QUALITY = 0.8;
@@ -42,7 +42,7 @@ const REEL_QUALITY = 0.8;
 // WebP encoder smooths), split into 8 x 8 blocks (16 x 16 poster px, about 36 x 36 stage units);
 // the worst block's mean absolute difference must stay under BLOCK_MAX (and the whole frame under
 // MEAN_MAX). BLOCK_MAX sits between the WebP noise of an up-to-date poster (worst block 6.8 to 14.8)
-// and moving one bright part of a scene 24 stage units (worst block 46 to 154), measured on all nine.
+// and moving one bright part of a scene 24 stage units (worst block 46 to 154), measured on the original nine cards.
 const BLOCK_MAX = 25, MEAN_MAX = 3;
 
 let qGiven = false;

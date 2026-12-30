@@ -1,5 +1,5 @@
 // Skills reel renderer, shared by the /skills player (site/skill-reel/player.mjs) and the dev player
-// (docs/skill-reel/reel/, which also renders the MP4 through export.mjs). Loads the nine scene modules,
+// (docs/skill-reel/reel/, which also renders the MP4 through export.mjs). Loads the scene modules,
 // builds the reel timeline from their declared periods and the merge opener's duration, and draws any
 // reel time t as a pure function of t: intro, opener, loops, trucks with the feathered joint, pull
 // back, slate and captions, with optional sub-frame motion blur during camera moves.
@@ -15,20 +15,20 @@ import { F } from './base.mjs';
 
 const { W, H, BENCH_Y, P, MAT, seg, lerp, easeOut, easeIn, easeInOut } = kit;
 
-export const IDS = ['merge', 'deep-plan', 'long-horizon', 'smart-compact', 'why', 'wow-loop', 'perf-loop', 'arena', 'showpiece'];
+export const IDS = ['merge', 'conductor', 'happy-loop', 'recall', 'deep-plan', 'long-horizon', 'smart-compact', 'why', 'wow-loop', 'perf-loop', 'arena', 'showpiece'];
 
 // Periods the approved animatic uses; a placeholder keeps its scene's slot length so the timeline holds.
-const FALLBACK_PERIOD = { merge: 10, 'deep-plan': 9, 'long-horizon': 9, 'smart-compact': 8, why: 8, 'wow-loop': 9, 'perf-loop': 10, arena: 10, showpiece: 9 };
+const FALLBACK_PERIOD = { merge: 10, conductor: 10, 'happy-loop': 10, recall: 10, 'deep-plan': 9, 'long-horizon': 9, 'smart-compact': 8, why: 8, 'wow-loop': 9, 'perf-loop': 10, arena: 10, showpiece: 9 };
 const FALLBACK_OPENER = 5.5;
 
 // Reel timing, pitch A section 4 with BRIEF.md changes. The intro absorbs the difference to TARGET,
-// within [introMin, introMax], so the reel lands near 90 s whatever the scene periods add up to.
+// within [introMin, introMax]. Both limits currently pin the intro at 5.5 seconds.
 export const TIMING = {
-  target: 100,
+  target: 130,
   introMin: 5.5,     // the 13-word product line under the title is fully on 4.45 s (250 ms a word + 1 s)
   introMax: 5.5,
   truck: 0.9,       // transition: the outgoing station holds its rest frame, the incoming loop starts with it
-  pullback: 2.6,    // the end move: camera pulls back while the bench folds into three lines of three
+  pullback: 2.6,    // the end move: camera pulls back while the bench folds into three lines of four
   liftAt: 0.5,      // the earlier runs lift to their lines (off to the left) from here
   lift: 0.7,
   slideAt: 0.95,    // and slide right into place from here to the end of the move
@@ -433,18 +433,23 @@ function drawIntro(ctx, base, t, I, scenes) {
 }
 
 // End: the camera pulls back from the last station while the bench folds into three bench lines of
-// three stations (448 x 252 each at 1920, readable, with names) under the maker's plate. Reel order
+// four stations (448 x 252 each at 1920, readable, with names) under the maker's plate. Reel order
 // runs left to right along each line, so the last scene (showpiece) is the bottom-right station,
 // the one the camera starts on.
-const GRID = { tw: 448, th: 252, gap: 14, top: 254 };
-GRID.x0 = Math.round((W - 3 * GRID.tw) / 2);
-const gridRect = (k) => ({ x: GRID.x0 + (k % 3) * GRID.tw, y: GRID.top + Math.floor(k / 3) * (GRID.th + GRID.gap), w: GRID.tw, h: GRID.th });
+const GRID = { columns: 4, tw: 448, th: 252, gap: 14, top: 254 };
+GRID.x0 = Math.round((W - GRID.columns * GRID.tw) / 2);
+const gridRect = (k) => ({ x: GRID.x0 + (k % GRID.columns) * GRID.tw, y: GRID.top + Math.floor(k / GRID.columns) * (GRID.th + GRID.gap), w: GRID.tw, h: GRID.th });
 const cubic = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 
 // Each station shows its scene at rest with its work in place: a scene may declare `still` (a time
 // in its loop); otherwise STILL below, otherwise t = 0. The last scene always uses t = 0, because
 // the end move starts on its live last frame (seam equal to t = 0).
-const STILL = { why: 6.0 }; // The test wheel crosses the reinforced bridge.
+const STILL = {
+  conductor: 6.33, // The hoists have released the assembled boat.
+  'happy-loop': 7.5, // The frog clears the raised bar.
+  recall: 6.5, // The chosen branch is tethered to its source line.
+  why: 6.0, // The test wheel crosses the reinforced bridge.
+};
 const stillT = (scene, isLast) => {
   if (isLast) return 0;
   const v = Number.isFinite(scene.still) ? scene.still : STILL[scene.id] || 0;
@@ -513,7 +518,7 @@ function endRects(t, pb, n) {
   const fx = lerp(last.x + GRID.tw / 2, W / 2, w), fy = lerp(last.y + GRID.th / 2, H / 2, w);
   const lift = cubic(seg(t, pb.a + T.liftAt, pb.a + T.liftAt + T.lift));
   const slide = cubic(seg(t, pb.a + T.slideAt, pb.b));
-  const per = 3, lastRun = Math.floor((n - 1) / per), bottom = gridRect(lastRun * per).y;
+  const per = GRID.columns, lastRun = Math.floor((n - 1) / per), bottom = gridRect(lastRun * per).y;
   const rects = [];
   for (let k = 0; k < n; k++) {
     const s = Math.floor(k / per), j = k % per, g = gridRect(k);
@@ -550,7 +555,7 @@ function drawEnd(ctx, base, cv, scenes, t, reel) {
     // floor pits some stations have (merge's output bin, smart-compact's chute) stop at the bench and
     // the names sit on a clear band. A fine rule round each line.
     ctx.globalAlpha = done;
-    const per = 3;
+    const per = GRID.columns;
     const railTop = ((BENCH_Y + 12) / H) * GRID.th;
     for (let s = 0; s * per < n; s++) {
       const g = gridRect(s * per), wRun = Math.min(per, n - s * per) * GRID.tw;
