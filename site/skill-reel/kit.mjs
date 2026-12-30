@@ -1,4 +1,4 @@
-// Final-fidelity kit for the skills reel: the shared look the nine scenes draw with.
+// Final-fidelity kit for the skills reel: the shared look the scenes draw with.
 // Engineering-plate instruments on one bench, seen in a shallow oblique view (cabinet projection:
 // a point at depth z draws at (x + D.x * z, y + D.y * z)). Light comes from the upper left.
 // Everything here is a pure function of its arguments; static layers are cached per device scale
@@ -111,7 +111,7 @@ export const lw = (w) => w * LOD.k;
 // drawn with exactly the same calls every time, so output does not depend on cache state.
 
 // Least-recently-used, bounded by bytes: a reel-scale layer is ~8 MB, a card layer under 1 MB,
-// so a count cap either thrashes a page of nine cards or holds hundreds of MB at reel scale.
+// so a count cap either thrashes a page of cards or holds hundreds of MB at reel scale.
 // One scale per key: a resize replaces the old scale's layer instead of adding one beside it
 // (a page draws a given key at one scale at a time: cards share one size, the reel one base).
 // The render options (RENDER) are part of the key, so a layer that reads them stays correct.

@@ -1,7 +1,7 @@
 // Skills reel player on /skills: the whole reel, drawn live by ./reel.mjs into one canvas.
 // Until the visitor presses play the figure shows its poster (posters/reel.webp, an intro frame made by
 // scripts/skill-reel-posters.mjs) and this file is all that has loaded: ./reel.mjs, the kit and the
-// nine scenes load on first play, or ahead of it when the pointer or focus reaches the play button.
+// scenes load on first play, or ahead of it when the pointer or focus reaches the play button.
 // Never autoplays and makes no sound. A play from the start also opens full screen where the browser
 // allows it. Pauses when less than half of it is on screen or the tab is
 // hidden (a play still loading is cancelled the same way), and stays paused until the visitor presses play again. While it plays (or prepares to) it
@@ -70,7 +70,7 @@ function mount(fig) {
     if (cv.width === bw && cv.height === bh && prep.length === 0 && painted) return false;
     cv.width = bw;
     cv.height = bh;
-    // the reel draws nine scenes' full-size layers in turn: hold the working set (about 25 layers)
+    // Keep the full-size layers available as the camera moves between scenes.
     kit.setLayerBudget(Math.max(96 * MB, 30 * bw * bh * 4));
     prep = lib.prepareSteps(ctx, reel, scenes);
     warmed = new Set();
