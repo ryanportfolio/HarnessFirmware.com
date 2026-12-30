@@ -3,13 +3,13 @@
    The site serves a copy as its Open Graph image (site/assets/social-preview.png), written here too.
 
    Needs Playwright (the `playwright` package resolvable from this repository) and Chrome; it runs
-   headed through scripts/lib/launch-chrome.mjs. Run it after build.mjs whenever the SVG changes. */
+   in the shared test Chrome (scripts/lib/shared-browser.mjs). Run it after build.mjs whenever the SVG changes. */
 import { copyFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { launchPlacedChrome } from "../lib/launch-chrome.mjs";
+import { connectSharedChrome } from "../lib/shared-browser.mjs";
 import { absolute } from "./lib.mjs";
 
-const browser = await launchPlacedChrome();
+const browser = await connectSharedChrome({ purpose: "social preview" });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 640 }, deviceScaleFactor: 1 });
   await page.goto(pathToFileURL(absolute("assets/readme/social-preview.svg")).href);

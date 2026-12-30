@@ -23,7 +23,7 @@
               --shift <n> (with --check: move the brightest part of each fresh render n stage
               units first, to prove the check catches a small rest-pose edit)
 
-   Uses headed Chrome on the real GPU through launchPlacedChrome (parked offscreen) and serves the
+   Uses the shared test Chrome (connectSharedChrome: headed, real GPU, offscreen) and serves the
    repository root with docs/skill-reel/animatic/serve.mjs, so the scenes load with the site faces
    the reel page declares. */
 import { spawn } from 'node:child_process';
@@ -82,9 +82,8 @@ try {
       reject(new Error(`serve.mjs exited with ${code} (is port ${opt.port} in use? pass --port)`));
     });
   });
-  const { launchPlacedChrome } = await import(new URL('./lib/launch-chrome.mjs', import.meta.url));
-  browser = await launchPlacedChrome({ place: process.env.CHROME_PLACE || 'offscreen', channel: 'chrome' })
-    .catch(() => launchPlacedChrome({ place: process.env.CHROME_PLACE || 'offscreen' }));
+  const { connectSharedChrome } = await import(new URL('./lib/shared-browser.mjs', import.meta.url));
+  browser = await connectSharedChrome({ purpose: 'skill reel posters' });
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })).newPage();
   // The reel page declares the site faces and loads them before it reports ready.
   await page.goto(`http://127.0.0.1:${opt.port}/docs/skill-reel/reel/index.html?mode=card&scene=merge`);
