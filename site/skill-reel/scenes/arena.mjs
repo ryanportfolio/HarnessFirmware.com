@@ -165,9 +165,10 @@ function press(c, t, i) {
     }
   } else {
     c.fillStyle = P.ink;
-    c.font = 'bold 62px monospace';
+    c.font = '400 62px "Departure Mono", "Departure Mono fallback", monospace';
     c.textAlign = 'center';
-    c.fillText('ABC'[i],0,23);
+    c.textBaseline = 'middle';
+    c.fillText('ABC'[i],0,2);
   }
   c.restore();
 }
@@ -229,13 +230,13 @@ export default {
       dust(c,x,535,t-hit,234+i,{ang:-1.57,spread:3,n:16});
     }
 
-    // The far wing passes behind the shield and locks onto its opposite rim.
+    // Both wings lock behind the shield rim.
     if (t >= 1.48) for (const s of [-1,1]) {
       const u = fly;
       const x = lerp(xAt(0)+s*8,center+s*174,u);
       const y = lerp(536,cy,u)-(s>0 ? 149 : 66)*arc(u);
       c.save();
-      if (s > 0 && u > 0) {
+      if (u > 0) {
         c.beginPath();
         c.rect(0,0,1920,1080);
         c.moveTo(center+shield[0][0]*lift,cy+shield[0][1]*lift);

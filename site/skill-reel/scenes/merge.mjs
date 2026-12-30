@@ -162,11 +162,14 @@ function machine(c) {
 
 function support(c, bottom, reach) {
   if (reach <= 0) return;
+  c.save();
+  c.globalAlpha *= seg(reach, 0, .15);
   const y = bottom - 2, x = 1420 - reach * 240;
   rodH(c, x, 1420, y, 16, STEEL);
   block(c, 1398, y - 14, 44, 28, 12);
   screw(c, 1420, y);
   block(c, x - 25, y, 57, 12, 14, MAT.lit);
+  c.restore();
 }
 
 // A punched register and asymmetric printed rules distinguish the leaves.

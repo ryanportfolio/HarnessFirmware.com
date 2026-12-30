@@ -215,7 +215,12 @@ export default {
     const result = move(t, 4.15, 4.51) - move(t, 7.04, 7.34);
     const power = move(t, 0.14, 0.34) - move(t, 5.25, 5.49);
     scraps(c, t);
-    if (result < 0.96) ledger(c, scan, fold, reset);
+    if (result < 1) {
+      c.save();
+      c.globalAlpha *= 1 - seg(result, .7, 1);
+      ledger(c, scan, fold, reset);
+      c.restore();
+    }
     const jaw = lerp(END + 12, 1206, fold);
     box(c, jaw, Y - 12, 38, H + 15, 23, MAT.lit);
     for (const y of [289, 684]) {

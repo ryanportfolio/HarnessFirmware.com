@@ -175,8 +175,11 @@ function map(c, t, dx) {
     c.restore();
   }
   if (t > 3.82 && t < 4.22) {
+    c.save();
+    c.globalAlpha *= easeOut(seg(t, 3.82, 4));
     ball(c, 3 * STEP, 0, 30, MAT.lit);
     circle(c, 3 * STEP, 0, 10, '#30291b');
+    c.restore();
   }
   // The lower diversion opens a follow-up. Trace its dependency in the margin.
   const tie = seg(t, 3.69, 4.15);

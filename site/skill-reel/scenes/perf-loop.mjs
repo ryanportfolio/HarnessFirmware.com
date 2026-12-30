@@ -1,7 +1,7 @@
 // Split chronograph. Angles run clockwise from twelve o'clock. Each trace
 // measures the same press stroke. Only a reviewed trace can move up a lane.
 import {
-  P, MAT, FLOOR, lerp, seg, mix, setLod, cached, benchFinal, grainOver,
+  P, MAT, FLOOR, lerp, seg, mix, setLod, cached, benchFinal, grainOver, lampFalloff,
   contactShadow, contactGlow, softGlow, prism, rect, poly, rodH, rodV,
 } from '../kit.mjs';
 
@@ -252,6 +252,7 @@ export default {
       windowAt(t,6.32,6.98,8.06,8.71),step(t,7.2,7.44),true);
     contactGlow(c,X,Y,(t-5.08)/.25,130);
     c.restore();
+    lampFalloff(c,X,540,460,1260,.52);
     grainOver(c,.3,'soft-light');
   },
 };

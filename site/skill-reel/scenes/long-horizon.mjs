@@ -206,7 +206,9 @@ function span(c, x, y, pass) {
 function hoist(c, y, open) {
   for (const s of [-1, 1]) {
     const x = 946 + s * 200;
-    for (const dx of [-13, 13]) rodV(c, x + dx, 252, y - 44, 7, MAT.lit);
+    if (y - 44 > 252) {
+      for (const dx of [-13, 13]) rodV(c, x + dx, 252, y - 44, 7, MAT.lit);
+    }
     block(c, x - 43, y - 72, 86, 64, MAT.fresh);
     ball(c, x, y - 39, 18, brass);
     for (const side of [-1, 1]) {
@@ -315,7 +317,8 @@ export default {
       y = drop + bump + load;
     span(c, x, y, t >= 5.81);
     const lift = drop + bump - 420 * easeIn(seg(t, 3.28, 3.99));
-    if (lift > 258) hoist(c, lift, move(2.89, 3.31));
+    // Let the beam clip the hanging shoes as they enter and leave.
+    if (lift > 205) hoist(c, lift, move(2.89, 3.31));
     c.restore();
     for (const side of [-1, 1]) dust(c, 960 + side * 281, rail + 29, t - 2.78, 34 + side, { n: 9, dur: 0.44 });
     signal(c, move(3.81, 4.19) - move(7, 7.4), t >= 5.81 && t < 7.4);

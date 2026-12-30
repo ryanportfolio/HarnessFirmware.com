@@ -444,7 +444,7 @@ const cubic = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2)
 // Each station shows its scene at rest with its work in place: a scene may declare `still` (a time
 // in its loop); otherwise STILL below, otherwise t = 0. The last scene always uses t = 0, because
 // the end move starts on its live last frame (seam equal to t = 0).
-const STILL = { why: 6.0 }; // why at t = 0 is an empty stall; at 6 s the gusset sits in the bowed arm
+const STILL = { why: 6.0 }; // The test wheel crosses the reinforced bridge.
 const stillT = (scene, isLast) => {
   if (isLast) return 0;
   const v = Number.isFinite(scene.still) ? scene.still : STILL[scene.id] || 0;
