@@ -75,14 +75,16 @@ with or without `--disable-features=CalculateNativeWinOcclusion`. Screenshots
 still return fresh pixels at 1 Hz, so a static DOM check passes while every
 frame timing, scroll narrative and animation reading is garbage.
 
-Fix: `scripts/lib/launch-chrome.mjs` -> `launchPlacedChrome()`. It places the
-window on a display that is not holding the foreground window, then hands the
+Fix: ordinary checks use `connectSharedChrome()` (`scripts/lib/shared-browser.mjs`),
+one offscreen, muted Chrome for all sessions. Work that needs its own browser
+(frame timing, heavy 3D, special flags) uses `scripts/lib/launch-chrome.mjs` ->
+`launchPlacedChrome()`. It places the window on a display that is not holding the foreground window, then hands the
 foreground back to the window that had it. `CHROME_PLACE` picks the mode:
 `other-monitor` (default), `offscreen` (parked at -2400,-2400, rendered but
 never visible, and the fallback when only one display is attached), or `here`.
 Both placed modes held 100.5 fps on a 100 Hz panel, same as an unplaced window.
 
-Notes: `--window-position` applies to the first window of a launch, so one
+Notes for `launchPlacedChrome()`: `--window-position` applies to the first window of a launch, so one
 launch per run. Placement is Windows-only and degrades to a plain headed launch
 elsewhere. The DIP-to-pixel mapping assumes both displays share a scale factor.
 
@@ -96,17 +98,17 @@ with its own connection) cannot share that profile: the second gets
 
 Fixes: the template ships `.mcp.json` defining `playwright-iso`
 (`@playwright/mcp@latest --isolated`, in-memory profile; one browser per session,
-shared by its subagents, so one agent at a time). Parallel subagents each drive
-their own Chrome through `launchPlacedChrome()`: a repo-local `playwright-core` +
-`scripts/lib/launch-chrome.mjs`. Never point a verifier subagent and the main
+shared by its subagents, so one agent at a time). Parallel subagents share one
+test Chrome through `connectSharedChrome()` (`scripts/lib/shared-browser.mjs`, needs
+a repo-local `playwright-core`), each in its own `browser.newContext()`. Never point a verifier subagent and the main
 session at the shared plugin browser at the same time.
 
 Same shape, different tool (2026-09-09): the desktop app's Browser pane
 (`mcp__Claude_Browser__*`, `preview_start`) is one Chrome per app. A second
 session or subagent asking for it gets "Another task's Chrome owns browser
 slot". `--isolated` does not apply there; that string comes from the app, not
-from this repo. Use `playwright-iso` (one agent at a time) or
-`launchPlacedChrome()` instead.
+from this repo. Use `connectSharedChrome()` or `playwright-iso`
+(one agent at a time) instead.
 
 ## Playwright motion captures: three traps (2026-09-22)
 
