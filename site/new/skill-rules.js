@@ -43,6 +43,9 @@ export const HARNESS_SKILL_DEPENDENCIES = Object.freeze({
   "design-prototypes": [
     "codex-image-gen"
   ],
+  "evolve": [
+    "happy-loop"
+  ],
   "gauntlet": [
     "addskill",
     "arena",
