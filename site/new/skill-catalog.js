@@ -280,7 +280,7 @@ const SKILLS = [
     label: 'Evolve',
     group: 'specialist',
     recent: true,
-    description: 'Make several versions, build new ones from the best parts, then polish the result until fresh critics pass it',
+    description: 'Make several versions, build new ones from the best parts, then polish the result until two fresh critics pass it, for up to six rounds',
   },
   {
     name: 'happy-loop',

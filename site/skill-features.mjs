@@ -44,7 +44,7 @@ const SKILLS = [
     label: 'Independent review finds a gap, the worker repairs it, and the changed result is checked again.',
     states: ['01 / Inspect the work', '02 / Finding confirmed', '03 / Repair the gap', '04 / Recheck the result'] },
   { id: 'opus-crew', cat: 'Build', title: 'Opus Crew', summary: 'Split a task. Run the pieces at the same time.',
-    extra: 'The lead keeps the piece that needs the most judgment and sends the other independent pieces to Opus helpers. It checks their work before combining it. Claude Code only.',
+    extra: 'The lead keeps the piece that needs the most judgment and sends suitable independent pieces to Opus helpers. It checks their work before combining it. Claude Code only.',
     label: 'One task splits into four pieces; the lead keeps one while three Opus helpers work on the others at the same time, then the lead checks their work and combines everything into one result.',
     states: ['01 / Split the task', '02 / Work at the same time', '03 / Lead checks the work', '04 / Combine one result'] },
   { id: 'jeeves', cat: 'Audit', title: 'Jeeves', summary: 'One question. Seven models. Checked answers.',
@@ -115,7 +115,7 @@ const SCENES = {
       const into = (i) => `M74 ${rows[i]} C110 ${rows[i]} 112 ${ys[i]} 150 ${ys[i]}`, out = (i) => `C368 ${ys[i]} 362 ${rows[i]} 400 ${rows[i]}`;
       return R(18, 37, 56, 50, 'ss-frame', 'data-st="0" data-half="1,2,3"')
         + each(4, (i) => P(`M26 ${rows[i]} h${[38, 30, 36, 26][i]}`, 'ss-ink', 'data-st="0" data-half="1,2,3"'))
-        + each(4, (i) => P(into(i)) + P(`M262 ${ys[i]} H334 ${out(i)}`)
+        + each(4, (i) => P(into(i)) + P(`M262 ${ys[i]} ${i ? `H310 M326 ${ys[i]} ` : ''}H334 ${out(i)}`)
           + R(150, ys[i] - 8, 112, 16, i ? 'ss-box' : 'ss-frame') + C(160, ys[i], 3, i ? 'ss-ring' : 'ss-mark')
           + each(7, (k) => P(`M${171 + 12 * k} ${ys[i]} h8`, 'ss-bar', seq(1, k + [0.5, 0, 0.7, 0.3][i], 8))))
         + each(3, (i) => R(310, ys[i + 1] - 8, 16, 16, 'ss-box') + P(`M313.5 ${ys[i + 1]} l3 3 6 -7`, 'ss-audit-check', seq(2, i, 3)))
