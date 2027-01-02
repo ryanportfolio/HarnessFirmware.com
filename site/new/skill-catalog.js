@@ -184,6 +184,14 @@ const SKILLS = [
     description: 'Run the same rounds through Claude Code workflows, with judges and a run journal',
   },
   {
+    name: 'opus-crew',
+    label: 'Opus crew',
+    group: 'discipline',
+    runtime: 'claude',
+    recent: true,
+    description: 'Split each task and run its independent pieces at the same time on Opus helpers, with the lead checking their work',
+  },
+  {
     name: 'conductor',
     label: 'Conductor',
     group: 'discipline',
@@ -266,6 +274,13 @@ const SKILLS = [
     label: 'Fable mode',
     group: 'specialist',
     description: 'Evidence gates for hard work: each claim is checked at the layer it names',
+  },
+  {
+    name: 'evolve',
+    label: 'Evolve',
+    group: 'specialist',
+    recent: true,
+    description: 'Make several versions, build new ones from the best parts, then polish the result until two fresh critics pass it, for up to six rounds',
   },
   {
     name: 'happy-loop',

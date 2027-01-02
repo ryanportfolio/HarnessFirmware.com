@@ -1,4 +1,4 @@
-// The featured trio on /skills. Every 7 s the three panels move on to the next three of thirteen skills,
+// The featured trio on /skills. Every 7 s the three panels move on to the next three of fourteen skills,
 // wrapping around the list, so each skill passes through the large and both small panels in turn.
 // skills.html ships the first trio (Long Horizon, Arena, Independent Review) as static markup; this
 // module binds that markup in place and builds every other panel from the scene definitions below.
@@ -43,6 +43,10 @@ const SKILLS = [
     href: '/#audit-details', link: 'Explore the workflow',
     label: 'Independent review finds a gap, the worker repairs it, and the changed result is checked again.',
     states: ['01 / Inspect the work', '02 / Finding confirmed', '03 / Repair the gap', '04 / Recheck the result'] },
+  { id: 'opus-crew', cat: 'Build', title: 'Opus Crew', summary: 'Split a task. Run the pieces at the same time.',
+    extra: 'The lead keeps the piece that needs the most judgment and sends suitable independent pieces to Opus helpers. It checks their work before combining it. Claude Code only.',
+    label: 'One task splits into four pieces; the lead keeps one while three Opus helpers work on the others at the same time, then the lead checks their work and combines everything into one result.',
+    states: ['01 / Split the task', '02 / Work at the same time', '03 / Lead checks the work', '04 / Combine one result'] },
   { id: 'jeeves', cat: 'Audit', title: 'Jeeves', summary: 'One question. Seven models. Checked answers.',
     extra: 'Two Claude, three Codex and two Gemini models answer without seeing each other. Claims that decide the answer are checked against evidence, and agreement alone proves nothing.',
     label: 'One brief goes to seven models from three vendors; the claims they agree on, split on or make alone are checked against evidence, and one report compares them with any open claim still marked.',
@@ -103,6 +107,24 @@ const SCENES = {
   'impartial-review': {
     more: () => L(121, 14, 'THE WORK') + L(130, 150, 'FRESH REVIEWER') + L(30, 76, 'CHANGE')
       + L(306, 106, 'FINDING VERIFIED', 'data-st="1,2"') + L(406, 124, 'RECHECKED', 'data-st="3"'),
+  },
+  'opus-crew': {
+    small: () => {
+      // Lane 0 is the lead's own piece. Only the helpers' lanes pass through a check.
+      const ys = [22, 48, 74, 100], rows = [47, 57, 67, 77];
+      const into = (i) => `M74 ${rows[i]} C110 ${rows[i]} 112 ${ys[i]} 150 ${ys[i]}`, out = (i) => `C368 ${ys[i]} 362 ${rows[i]} 400 ${rows[i]}`;
+      return R(18, 37, 56, 50, 'ss-frame', 'data-st="0" data-half="1,2,3"')
+        + each(4, (i) => P(`M26 ${rows[i]} h${[38, 30, 36, 26][i]}`, 'ss-ink', 'data-st="0" data-half="1,2,3"'))
+        + each(4, (i) => P(into(i)) + P(`M262 ${ys[i]} ${i ? `H310 M326 ${ys[i]} ` : ''}H334 ${out(i)}`)
+          + R(150, ys[i] - 8, 112, 16, i ? 'ss-box' : 'ss-frame') + C(160, ys[i], 3, i ? 'ss-ring' : 'ss-mark')
+          + each(7, (k) => P(`M${171 + 12 * k} ${ys[i]} h8`, 'ss-bar', seq(1, k + [0.5, 0, 0.7, 0.3][i], 8))))
+        + each(3, (i) => R(310, ys[i + 1] - 8, 16, 16, 'ss-box') + P(`M313.5 ${ys[i + 1]} l3 3 6 -7`, 'ss-audit-check', seq(2, i, 3)))
+        + each(4, (i) => P(`M334 ${ys[i]} ${out(i)}`, 'ss-wire', 'data-st="3"'))
+        + R(400, 37, 56, 50, 'ss-frame', 'data-from="3"') + each(4, (i) => P(`M408 ${rows[i]} h${[38, 30, 36, 26][i]}`, 'ss-ink', seq(3, i, 4)))
+        + each(4, (i) => move(`c${i}`, `${into(i)} H334 ${out(i)}`, '0.05,0.9') + dot(`c${i}`, 74, rows[i], 2.6));
+    },
+    more: () => L(18, 30, 'ONE TASK') + L(150, 9, 'LEAD KEEPS ONE PIECE') + L(150, 119, 'OPUS HELPERS TAKE THE REST')
+      + L(318, 119, 'LEAD CHECKS', `${mid} data-from="2"`) + L(400, 30, 'ONE RESULT', 'data-from="3"'),
   },
   jeeves: {
     small: () => {

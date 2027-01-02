@@ -1,6 +1,6 @@
 {
   "repository": "ryanportfolio/Harness-Firmware",
-  "commit": "19182ed5fdb61e43c1e948f1876eb596ffd920f2",
+  "commit": "01be5d1bae805d7eae779f98a17f0a5758331b3d",
   "claude": [
     "addskill",
     "adopt-repo",
@@ -25,6 +25,7 @@
     "deep-plan",
     "design-prototypes",
     "enhance-prompt",
+    "evolve",
     "fable-mode",
     "forge-repo-ui-skill",
     "gauntlet",
@@ -40,6 +41,7 @@
     "merge",
     "motion-design",
     "optimize-context",
+    "opus-crew",
     "perf-loop",
     "product-walkthrough",
     "recall",
@@ -81,6 +83,7 @@
     "deep-plan",
     "design-prototypes",
     "enhance-prompt",
+    "evolve",
     "external-review",
     "fable-mode",
     "forge-repo-ui-skill",
@@ -159,6 +162,7 @@
         "long-horizon-lite",
         "long-horizon-workflows",
         "merge",
+        "opus-crew",
         "opus-fullreview",
         "perf-loop",
         "security-loop",
@@ -180,6 +184,7 @@
         "coordinate",
         "design-prototypes",
         "enhance-prompt",
+        "evolve",
         "fable-mode",
         "forge-repo-ui-skill",
         "handoff-audit",
@@ -245,6 +250,9 @@
       ],
       "design-prototypes": [
         "codex-image-gen"
+      ],
+      "evolve": [
+        "happy-loop"
       ],
       "gauntlet": [
         "addskill",
